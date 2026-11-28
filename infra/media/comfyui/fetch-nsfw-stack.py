@@ -11,6 +11,7 @@ it is moved into place. Re-running is idempotent.
 import concurrent.futures
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -24,12 +25,13 @@ CIVITAI = "https://civitai.com/api/v1/models/{mid}"
 # Civitai:      ("civitai", model-id, "file-name", "dest-name")
 MANIFEST = [
     # -- LTX-2.3 video model (audio+video, distilled fp8) -------------------
+    # The single distilled-fp8 checkpoint contains the DiT, the video VAE,
+    # the audio VAE, the embeddings connectors and the vocoder (verified by
+    # inspecting its key prefixes), so no separate VAE/connector files.
     ("hf", "Lightricks/LTX-2.3-fp8", "ltx-2.3-22b-distilled-fp8.safetensors", "ltx-2.3-22b-distilled-fp8.safetensors"),
     ("hf", "Comfy-Org/ltx-2", "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors", "gemma_3_12B_it_fp4_mixed.safetensors"),
+    # optional: uncensored text-encoder LoRA for the gemma encoder
     ("hf", "Comfy-Org/ltx-2", "split_files/loras/gemma-3-12b-it-abliterated_lora_rank64_bf16.safetensors", "gemma-3-12b-it-abliterated_lora_rank64_bf16.safetensors"),
-    ("hf", "Lightricks/LTX-2.3", "vae/ltx-2.3-22b-distilled_video_vae.safetensors", "ltx-2.3-22b-distilled_video_vae.safetensors"),
-    ("hf", "Lightricks/LTX-2.3", "vae/ltx-2.3-22b-distilled_audio_vae.safetensors", "ltx-2.3-22b-distilled_audio_vae.safetensors"),
-    ("hf", "Lightricks/LTX-2.3", "text_encoders/ltx-2.3-22b-distilled_embeddings_connectors.safetensors", "ltx-2.3-22b-distilled_embeddings_connectors.safetensors"),
     ("hf", "Lightricks/LTX-2.3", "ltx-2.3-spatial-upscaler-x2-1.1.safetensors", "ltx-2.3-spatial-upscaler-x2-1.1.safetensors"),
     ("hf", "Lightricks/LTX-2.3", "ltx-2.3-temporal-upscaler-x2-1.0.safetensors", "ltx-2.3-temporal-upscaler-x2-1.0.safetensors"),
     # -- video LoRAs ----------------------------------------------------------
@@ -52,8 +54,21 @@ MANIFEST = [
 ]
 
 
+UA = "Mozilla/5.0 (X11; Linux x86_64) kebin-dev-fetch/1.0"
+# Civitai requires auth on download URLs; set CIVITAI_TOKEN (never commit it)
+TOKEN = os.environ.get("CIVITAI_TOKEN", "").strip()
+
+
+def civitai_headers():
+    h = {"User-Agent": UA}
+    if TOKEN:
+        h["Authorization"] = "Bearer " + TOKEN
+    return h
+
+
 def get_json(url):
-    with urllib.request.urlopen(url, timeout=60) as r:
+    req = urllib.request.Request(url, headers=civitai_headers())
+    with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 
 
@@ -61,7 +76,9 @@ def resolve(entry):
     kind = entry[0]
     if kind == "hf":
         _, repo, path, _ = entry
-        files = get_json(HF.format(repo=repo))
+        folder = path.rsplit("/", 1)[0] if "/" in path else ""
+        url = HF.format(repo=repo) + (f"&path={folder}" if folder else "")
+        files = get_json(url)
         f = next(x for x in files if x["path"] == path and x.get("lfs"))
         return f"https://huggingface.co/{repo}/resolve/main/{path}", f["lfs"]["oid"], f["size"]
     _, mid, fname, _ = entry
@@ -93,7 +110,10 @@ def fetch(entry):
     part = dest.with_suffix(dest.suffix + ".partial")
     src = url.split("/resolve/")[0].split(".com/")[-1] if kind == "hf" else "civitai:%s" % entry[1]
     print("fetch   %s (%.1f GB) <- %s" % (dest_name, size / 2**30, src), flush=True)
-    subprocess.run(["curl", "-fL", "--retry", "5", "--retry-delay", "5", "-C", "-", "-o", str(part), url], check=True)
+    cmd = ["curl", "-fL", "-A", UA, "--retry", "5", "--retry-delay", "5", "-C", "-", "-o", str(part)]
+    if "civitai.com" in url:
+        cmd += ["-H", "Authorization: Bearer " + TOKEN] if TOKEN else []
+    subprocess.run(cmd + [url], check=True)
     if sha256(part) != want_sha:
         raise RuntimeError(f"SHA-256 mismatch for {dest_name}")
     part.rename(dest)
@@ -104,6 +124,16 @@ if __name__ == "__main__":
     global DEST
     DEST = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/storage/AI/comfyui/models")
     DEST.mkdir(parents=True, exist_ok=True)
+    failed = []
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        results = list(pool.map(fetch, MANIFEST))
-    print(f"all {len(MANIFEST)} files present and verified in {DEST}", flush=True)
+        futs = {pool.submit(fetch, e): e for e in MANIFEST}
+        for fut in concurrent.futures.as_completed(futs):
+            e = futs[fut]
+            try:
+                fut.result()
+            except Exception as ex:
+                failed.append(e[3])
+                print("FAILED  %s: %s" % (e[3], ex), flush=True)
+    if failed:
+        raise SystemExit("%d file(s) failed: %s" % (len(failed), ", ".join(sorted(failed))))
+    print("all %d files present and verified in %s" % (len(MANIFEST), DEST), flush=True)
