@@ -104,3 +104,29 @@ SplitSigmas step retains more of the source. These workflows output silent
 clips. Open **Assemble shots** to join clips in order. Its Concatenate Video
 node also accepts a complete soundtrack. Upload two clips when rebuilding on
 a fresh installation; the live installation includes two test shots.
+
+### NSFW stack (LTX-2.3 video with sound, SDXL/Pony images)
+
+LTX-2.3 (22B, distilled fp8) generates video and sound together natively.
+Its NSFW LoRAs (`LTX23_nsfw_posing_nude`, `H3_LTX2.3_NSFW_motion`) plus the
+SDXL NSFW checkpoint (Pyro's) and Pony V6 for hentai live on the NAS; the
+comfyui service sees them read-only and `extra_model_paths.yaml` adds the
+folder to every model type. Re-download with
+`python3 /srv/media/config/comfyui/fetch-nsfw-stack.py`. The
+ComfyUI-LTXVideo plugin (custom_nodes) supplies the sampler/gemma nodes the
+official 2.3 workflows use.
+
+In ComfyUI, open Workflows > NSFW:
+
+- **NSFW text to video with sound** / **NSFW image to video with sound** —
+  4.8 s 960x544 clips, ~9 steps. Describe actions, visuals *and* the sounds
+  in the prompt. Image mode: set `bypass_i2v` to `false` and upload a still
+  (the loaded default is an SDXL output).
+- **NSFW photo SDXL** — Pyro's NSFW base with the POV all-in-one, anatomy and
+  expression LoRAs.
+- **NSFW hentai Pony** — Pony V6 with the Zumi style LoRA; other styles are
+  in the loras list (`pony-style-*`).
+
+The 22B model is larger than one V100, so ComfyUI stages weights between
+text-encode, sampling and decode; expect roughly 1-3 minutes per clip, longer
+on the first run of the day.
