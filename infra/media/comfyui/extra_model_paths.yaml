@@ -1,0 +1,9 @@
+# Large models live on the NAS; the local disk only holds small/legacy files.
+# The comfyui service bind-mounts /mnt/storage/AI/comfyui read-only (infra/media/compose.yml).
+comfyui:
+    base_path: /mnt/storage/AI/comfyui/models
+    checkpoints: .
+    text_encoders: .
+    vae: .
+    loras: .
+    latent_upscale_models: .

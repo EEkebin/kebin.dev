@@ -347,6 +347,8 @@ services:
     volumes:
       - /srv/media/config/comfyui/ComfyUI:/home/user/.local/share/comfyui/ComfyUI
       - /srv/media/config/comfyui/uv:/home/user/.local/share/uv:ro
+      # large generation models live on the NAS (see comfyui/extra_model_paths.yaml)
+      - /mnt/storage/AI/comfyui:/mnt/storage/AI/comfyui:ro
     command: [".venv/bin/python", "main.py", "--listen", "0.0.0.0", "--port", "8188", "--fp32-vae", "--preview-method", "auto"]
     ports:
       - "8188:8188"
