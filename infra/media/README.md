@@ -112,21 +112,33 @@ Its NSFW LoRAs (`LTX23_nsfw_posing_nude`, `H3_LTX2.3_NSFW_motion`) plus the
 SDXL NSFW checkpoint (Pyro's) and Pony V6 for hentai live on the NAS; the
 comfyui service sees them read-only and `extra_model_paths.yaml` adds the
 folder to every model type. Re-download with
-`python3 /srv/media/config/comfyui/fetch-nsfw-stack.py`. The
-ComfyUI-LTXVideo plugin (custom_nodes) supplies the sampler/gemma nodes the
-official 2.3 workflows use.
+`CIVITAI_TOKEN=$(cat /srv/media/config/comfyui/.civitai_token) python3
+/srv/media/config/comfyui/fetch-nsfw-stack.py` (the token file is local
+only, mode 600 — Civitai now requires auth on download URLs). The
+ComfyUI-LTXVideo plugin (custom_nodes) supplies the LTX nodes the official
+2.3 workflows use, and RES4LYF supplies the `ClownSampler_Beta` sampler
+they are built around. `run-workflow.py` converts a UI-format workflow to
+an API prompt and runs it headless (used for smoke tests).
 
-In ComfyUI, open Workflows > NSFW:
+In ComfyUI, open Workflows > NSFW. The LTX-2.3 clips are 4.8 s 960x544;
+describe actions, visuals *and* the sounds you want in the prompt — the
+model generates the audio natively.
 
+- **video with sound (LTX-2.3, text)** / **video with sound (LTX-2.3, image)**
+  — the general-purpose versions: any subject, with sound. The two NSFW
+  LoRAs are loaded but set to strength 0; slide either to 1.0 for NSFW
+  results. Image mode: set `bypass_i2v` to `false` and upload a still.
 - **NSFW text to video with sound** / **NSFW image to video with sound** —
-  4.8 s 960x544 clips, ~9 steps. Describe actions, visuals *and* the sounds
-  in the prompt. Image mode: set `bypass_i2v` to `false` and upload a still
-  (the loaded default is an SDXL output).
+  same graph with the NSFW LoRAs at full strength, NSFW-ready prompts
+  pre-filled.
 - **NSFW photo SDXL** — Pyro's NSFW base with the POV all-in-one, anatomy and
   expression LoRAs.
 - **NSFW hentai Pony** — Pony V6 with the Zumi style LoRA; other styles are
   in the loras list (`pony-style-*`).
 
 The 22B model is larger than one V100, so ComfyUI stages weights between
-text-encode, sampling and decode; expect roughly 1-3 minutes per clip, longer
-on the first run of the day.
+text-encode, sampling and decode. The gemma text encoder runs on CPU
+(`LTXAVTextEncoderLoader` device = `cpu`) because its fp4 weights plus cast
+buffers plus the staged DiT don't all fit in 16 GB VRAM at once; that adds
+a couple of minutes to text-encode. Expect roughly 5-15 minutes per clip,
+longer on the first run of the day.
