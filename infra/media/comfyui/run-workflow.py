@@ -8,6 +8,7 @@ Loads the workflow from disk, converts the live (non-bypassed) nodes into a
 polls the history until it finishes. Prints the outputs when done.
 """
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -34,8 +35,52 @@ def schema_default(v):
     return None
 
 
+def coerce_bool(v):
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, str):
+        return v.strip().lower() not in ("false", "0", "no", "off", "")
+    return bool(v)
+
+
+TYPE_TAGS = set((
+    "COMBO INT FLOAT BOOLEAN STRING COMFY_DYNAMICCOMBO_V3 COMFY_MATCHTYPE_V3 "
+    "IMAGE MASK MODEL CLIP VAE LATENT CONDITIONING SAMPLER GUIDER GUIDES "
+    "GUIDER_PARAMETERS AUDIO VIDEO OPTIONS MULTI NOISE"
+).split())
+
+
+def widget_kind(pdef):
+    """Whether a schema parameter owns a widget slot (and which kind)."""
+    if isinstance(pdef, str):
+        return "scalar" if pdef in ("INT", "FLOAT", "BOOLEAN", "STRING") else "input"
+    if isinstance(pdef, list) and pdef:
+        t = pdef[0]
+        if isinstance(t, list):
+            return "combo"  # [options, config]
+        if isinstance(t, (int, float)):
+            return "combo"  # options like ["auto", 8, 10]
+        if isinstance(t, str):
+            if t == "COMBO":
+                return "combo"
+            if t == "COMFY_AUTOGROW_V3":
+                return "autogrow"
+            if t == "COMFY_DYNAMICCOMBO_V3":
+                return "dynamic"
+            if t in ("INT", "FLOAT", "BOOLEAN", "STRING"):
+                return "scalar"
+            if t in TYPE_TAGS:
+                return "input"
+            return "combo"  # bare list of option strings
+    return "input"
+
+
 def convert(ui):
-    """UI-format graph (nodes/links) -> API-format prompt dict."""
+    """UI-format graph (nodes/links) -> API-format prompt dict.
+
+    Widget values occupy a slot for every widget-bearing parameter, even
+    when that parameter is currently linked (the UI keeps the hidden value).
+    """
     info = get("object_info")
     links = {l[0]: l for l in ui.get("links", [])}  # link id -> [src, src_slot, dst, dst_slot, type]
     prompt = {}
@@ -58,27 +103,48 @@ def convert(ui):
         inputs = {}
         for p in params:
             pdef = req.get(p, opt.get(p))
+            kind = widget_kind(pdef)
+            is_bool = pdef == "BOOLEAN" or (isinstance(pdef, list) and bool(pdef) and pdef[0] == "BOOLEAN")
+            if kind == "input":
+                if p in linked:
+                    lid = linked[p]
+                    inputs[p] = [str(links[lid][1]), links[lid][2]]
+                # unlinked input-only params are optional; omit them
+                continue
+            if kind == "autogrow":
+                # expandable option group: hidden state widget, no API value
+                if wi < len(widgets):
+                    wi += 1
+                continue
+            # widget-bearing params always consume a widget slot, even when
+            # currently linked (the UI keeps the hidden widget value)
+            if kind == "dynamic":
+                opts = pdef[1].get("options") or [{}]
+                if wi < len(widgets):
+                    key = widgets[wi]
+                    wi += 1
+                else:
+                    key = opts[0].get("key")
+                o = next((x for x in opts if x.get("key") == key), None)
+                # API format: the combo key under the param name, sub-values
+                # under dotted keys ("param.sub")
+                if p not in linked:
+                    inputs[p] = key
+                for sp, sv in (o.get("inputs", {}).get("required", {}) if o else {}).items():
+                    inputs["%s.%s" % (p, sp)] = (
+                        widgets[wi] if wi < len(widgets) else schema_default(sv))
+                    wi += 1
+                continue
+            else:
+                val = widgets[wi] if wi < len(widgets) else schema_default(pdef)
+                wi += 1
+                if is_bool:
+                    val = coerce_bool(val)
             if p in linked:
                 lid = linked[p]
                 inputs[p] = [str(links[lid][1]), links[lid][2]]
-            elif (isinstance(pdef, list) and pdef and pdef[0] == "COMFY_DYNAMICCOMBO_V3"
-                  and wi < len(widgets)):
-                # one schema input the UI renders as a combo + its option's sub-widgets
-                key = widgets[wi]
-                wi += 1
-                val = {p: key}
-                o = next((x for x in (pdef[1].get("options") or []) if x.get("key") == key), None)
-                if o:
-                    subs = o.get("inputs", {}).get("required", {})
-                    for sp in subs:
-                        val[sp] = widgets[wi] if wi < len(widgets) else schema_default(subs[sp])
-                        wi += 1
-                inputs[p] = val
-            elif wi < len(widgets):
-                inputs[p] = widgets[wi]
-                wi += 1
             else:
-                inputs[p] = schema_default(pdef)
+                inputs[p] = val
         prompt[str(n["id"])] = {"class_type": t, "inputs": inputs}
     return prompt
 
@@ -88,6 +154,9 @@ def main():
     timeout = int(sys.argv[2]) if len(sys.argv) > 2 else 3600
     ui = json.load(open(wf_path))
     prompt = convert(ui)
+    if os.environ.get("DRY"):
+        print(json.dumps(prompt, indent=1))
+        return
     body = json.dumps({"prompt": {"number": 1, "class_type": "Seed", "inputs": {}}
                        if False else prompt, "frontmatter": {}}).encode()
     req = urllib.request.Request(BASE + "prompt", data=body,
