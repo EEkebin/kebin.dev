@@ -153,7 +153,9 @@ def main():
     wf_path = sys.argv[1]
     timeout = int(sys.argv[2]) if len(sys.argv) > 2 else 3600
     ui = json.load(open(wf_path))
-    prompt = convert(ui)
+    # UI-format graphs (nodes/links) are converted; API-format prompts
+    # ({id: {class_type, inputs}}) are used as-is
+    prompt = convert(ui) if "nodes" in ui else ui
     if os.environ.get("DRY"):
         print(json.dumps(prompt, indent=1))
         return
