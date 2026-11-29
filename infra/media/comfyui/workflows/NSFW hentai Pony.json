@@ -1,102 +1,440 @@
 {
- "1": {
-  "class_type": "CheckpointLoaderSimple",
-  "inputs": {
-   "ckpt_name": "pony-v6.safetensors"
-  }
- },
- "2": {
-  "class_type": "LoraLoader",
-  "inputs": {
-   "model": [
-    "1",
-    0
+ "id": "78a7ba02-6895-4f99-92e5-2ca6c2e08435",
+ "revision": 0,
+ "last_node_id": 14,
+ "last_link_id": 24,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    -1500,
+    300
    ],
-   "clip": [
-    "1",
+   "size": [
+    360,
+    100
+   ],
+   "flags": {},
+   "order": null,
+   "mode": 0,
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      11
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      9,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "widgets_values": [
+    "pony-v6.safetensors"
+   ],
+   "inputs": [],
+   "title": "Checkpoint: pony-v6"
+  },
+  {
+   "id": 2,
+   "type": "CLIPTextEncode",
+   "pos": [
+    -1500,
+    600
+   ],
+   "size": [
+    360,
+    100
+   ],
+   "flags": {},
+   "order": null,
+   "mode": 0,
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "score_9, score_8_up, score_7_up, 1girl, solo, nude, breasts, long_hair, bed, indoors, soft lighting, detailed eyes"
+   ],
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 9
+    }
+   ],
+   "title": "Prompt"
+  },
+  {
+   "id": 3,
+   "type": "CLIPTextEncode",
+   "pos": [
+    -1500,
+    900
+   ],
+   "size": [
+    360,
+    100
+   ],
+   "flags": {},
+   "order": null,
+   "mode": 0,
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "score_6, score_5, score_4, bad anatomy, bad hands, missing fingers, extra digits, watermark, text, signature, cropped"
+   ],
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 10
+    }
+   ],
+   "title": "Negative prompt"
+  },
+  {
+   "id": 4,
+   "type": "LoraLoader",
+   "pos": [
+    -1100,
+    300
+   ],
+   "size": [
+    360,
+    100
+   ],
+   "flags": {},
+   "order": null,
+   "mode": 0,
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      16
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoader"
+   },
+   "widgets_values": [
+    "pony-style-zumi.safetensors",
+    0.85,
+    0.85
+   ],
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 11
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 12
+    }
+   ],
+   "title": "LoRA: pony-style-zumi"
+  },
+  {
+   "id": 11,
+   "type": "EmptyLatentImage",
+   "pos": [
+    -1100,
+    100
+   ],
+   "size": [
+    360,
+    100
+   ],
+   "flags": {},
+   "order": null,
+   "mode": 0,
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      21
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    832,
+    1216,
     1
    ],
-   "lora_name": "pony-style-zumi.safetensors",
-   "strength_model": 0.85,
-   "strength_clip": 0.85
+   "inputs": [],
+   "title": "Size"
+  },
+  {
+   "id": 12,
+   "type": "KSampler",
+   "pos": [
+    -700,
+    300
+   ],
+   "size": [
+    360,
+    100
+   ],
+   "flags": {},
+   "order": null,
+   "mode": 0,
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      22
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    8271,
+    "randomize",
+    25,
+    7.0,
+    "dpmpp_2m",
+    "karras",
+    1.0
+   ],
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 19
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 20
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 21
+    }
+   ],
+   "title": "Generate"
+  },
+  {
+   "id": 13,
+   "type": "VAEDecode",
+   "pos": [
+    -300,
+    300
+   ],
+   "size": [
+    360,
+    100
+   ],
+   "flags": {},
+   "order": null,
+   "mode": 0,
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": [],
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 22
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 23
+    }
+   ],
+   "title": "Decode"
+  },
+  {
+   "id": 14,
+   "type": "SaveImage",
+   "pos": [
+    100,
+    300
+   ],
+   "size": [
+    360,
+    100
+   ],
+   "flags": {},
+   "order": null,
+   "mode": 0,
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "nsfw/hentai Pony"
+   ],
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 24
+    }
+   ],
+   "title": "Save image"
   }
- },
- "3": {
-  "class_type": "CLIPTextEncode",
-  "inputs": {
-   "clip": [
-    "2",
-    1
-   ],
-   "text": "score_9, score_8_up, score_7_up, 1girl, solo, nude, breasts, long_hair, bed, indoors, soft lighting, detailed eyes"
-  }
- },
- "4": {
-  "class_type": "CLIPTextEncode",
-  "inputs": {
-   "clip": [
-    "2",
-    1
-   ],
-   "text": "score_6, score_5, score_4, bad anatomy, bad hands, missing fingers, extra digits, watermark, text, signature, cropped"
-  }
- },
- "5": {
-  "class_type": "EmptyLatentImage",
-  "inputs": {
-   "width": 832,
-   "height": 1216,
-   "batch_size": 1
-  }
- },
- "6": {
-  "class_type": "KSampler",
-  "inputs": {
-   "model": [
-    "2",
-    0
-   ],
-   "seed": 8271,
-   "steps": 25,
-   "cfg": 7.0,
-   "sampler_name": "dpmpp_2m",
-   "scheduler": "karras",
-   "positive": [
-    "3",
-    0
-   ],
-   "negative": [
-    "4",
-    0
-   ],
-   "latent_image": [
-    "5",
-    0
-   ],
-   "denoise": 1.0
-  }
- },
- "7": {
-  "class_type": "VAEDecode",
-  "inputs": {
-   "samples": [
-    "6",
-    0
-   ],
-   "vae": [
-    "1",
-    2
-   ]
-  }
- },
- "8": {
-  "class_type": "SaveImage",
-  "inputs": {
-   "images": [
-    "7",
-    0
-   ],
-   "filename_prefix": "nsfw/hentai Pony"
-  }
- }
+ ],
+ "links": [
+  [
+   9,
+   1,
+   1,
+   2,
+   0,
+   "CLIP"
+  ],
+  [
+   10,
+   1,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   11,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   12,
+   1,
+   1,
+   4,
+   1,
+   "CLIP"
+  ],
+  [
+   16,
+   4,
+   0,
+   12,
+   0,
+   "MODEL"
+  ],
+  [
+   19,
+   2,
+   0,
+   12,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   20,
+   3,
+   0,
+   12,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   21,
+   11,
+   0,
+   12,
+   3,
+   "LATENT"
+  ],
+  [
+   22,
+   12,
+   0,
+   13,
+   0,
+   "LATENT"
+  ],
+  [
+   23,
+   1,
+   2,
+   13,
+   1,
+   "VAE"
+  ],
+  [
+   24,
+   13,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": "0.4"
 }

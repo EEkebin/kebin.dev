@@ -124,12 +124,18 @@ In ComfyUI, open Workflows > NSFW. The LTX-2.3 clips are 4.8 s 960x544;
 describe actions, visuals *and* the sounds you want in the prompt — the
 model generates the audio natively.
 
+Each video workflow is a clean single-pass graph: the official template's
+"Generate Full" second sampler pass (for the full-precision model +
+distilled LoRA) was removed — it ran on every queue and produced a second,
+unwanted clip. The text workflows have no image nodes; the image workflows
+start with a "Your starting image" node (click it to pick a still) and no
+bypass toggle.
+
 - **video with sound (LTX-2.3, text)** / **video with sound (LTX-2.3, image)**
-  — the general-purpose versions: any subject, with sound. The two NSFW
-  LoRAs are loaded but set to strength 0; slide either to 1.0 for NSFW
-  results. Image mode: set `bypass_i2v` to `false` and upload a still.
+  — the general-purpose versions: any subject, with sound. Both NSFW LoRAs
+  are loaded but set to strength 0; slide both to 1.0 for NSFW results.
 - **NSFW text to video with sound** / **NSFW image to video with sound** —
-  same graph with the NSFW LoRAs at full strength, NSFW-ready prompts
+  same graphs with both NSFW LoRAs at full strength, NSFW-ready prompts
   pre-filled.
 - **NSFW photo SDXL** — Pyro's NSFW base with the POV all-in-one, anatomy and
   expression LoRAs.

@@ -140,6 +140,11 @@ def convert(ui):
                 wi += 1
                 if is_bool:
                     val = coerce_bool(val)
+                # the seed widget pair carries a UI-only "control_after_generate"
+                # combo (fixed/randomize/increment) that has no API input
+                if (p == "seed" and wi < len(widgets)
+                        and widgets[wi] in ("fixed", "randomize", "increment")):
+                    wi += 1
             if p in linked:
                 lid = linked[p]
                 inputs[p] = [str(links[lid][1]), links[lid][2]]
