@@ -47,7 +47,6 @@ SERVICES = {
     "models":      f"{MEDIA}:8086/running",
     "humanize":    f"{AI}:8095/health",
     "tavern":      f"{AI}:8010/",
-    "artex":       f"{AI}:8787/api/health",
     # system
     "pve":         "https://10.0.0.200:8006/",
     "auth":        f"{AI}:3000/",
@@ -58,7 +57,7 @@ SERVICES = {
 GROUPS = {
     "arr":    ["sonarr", "radarr", "prowlarr", "bazarr", "qbittorrent"],
     "media":  ["stream", "seerr", "vr"],
-    "ai":     ["comfy", "search", "models", "artex"],
+    "ai":     ["comfy", "search", "models"],
     "system": ["auth"],
 }
 GROUPS["media-all"] = GROUPS["media"] + GROUPS["arr"]   # the home page card for Media counts the arr stack too
