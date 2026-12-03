@@ -30,6 +30,7 @@
 | share.kebin.dev | web VM 127.0.0.1:8766 | send files between browsers (kebin-share.service), public, rate-limited **(turned off, see README)** |
 | downloads.kebin.dev | 10.0.10.30:6880 (AriaNg), :6800 /jsonrpc (aria2 RPC), :8097 /ia/ (archive.org helper) | download portal, Tinyauth **(turned off, see README)** |
 | vr.kebin.dev | 10.0.10.30:8000 | HLS for VRChat players, per-share tokens, no Tinyauth on purpose |
+| sec.kebin.dev | 10.0.10.100:8080 (cyber VM) | CyberStrikeAI pentest platform (rootless podman, Kali image), behind Tinyauth, then the app's own login; model traffic goes to llama-swap on 10.0.10.30:8086 |
 
 Internal only on the ai VM: PostgreSQL 10.0.10.100:5432 (LAN, VM LAN and WLAN, password), SearXNG 10.0.10.100:8888 (LAN), mcp-searxng 10.0.10.100:8899 (LAN, used by OpenCode on the VM and by nginx for search.kebin.dev).
 

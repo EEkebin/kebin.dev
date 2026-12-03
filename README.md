@@ -7,6 +7,7 @@ site/          the homepage served at https://kebin.dev (static HTML + htmx stat
 infra/web/     nginx reverse proxy with HTTP/3, TLS, and the tiny status endpoint
 infra/media/   podman-compose stack: Jellyfin, Seerr, *arr, qBittorrent, Tdarr, Navidrome, FileBrowser, Nextcloud
 infra/ai/      llama-swap model router, OpenCode web, ComfyUI, Tinyauth on the GPU VM
+infra/security/ CyberStrikeAI pentest platform (sec.kebin.dev) on the cyber VM
 site/cli/      one-line installers that set up the OpenCode CLI against ai.kebin.dev
 docs/          architecture, port map, runbooks
 ```
@@ -17,6 +18,7 @@ docs/          architecture, port map, runbooks
  internet -> media 10.0.10.30 (nginx, HTTP/3, wildcard TLS)
                |-- media apps, three V100s, model router and ComfyUI
                |-- Tinyauth, search, Gemini gateway and PostgreSQL
+               |-- sec.kebin.dev -> cyber VM 10.0.10.100 (CyberStrikeAI)
                +-- NAS 10.0.10.10:/srv/tank/storage mounted at /mnt/storage
 ```
 

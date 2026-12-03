@@ -1,0 +1,41 @@
+# CyberStrikeAI (https://github.com/Sycun/CyberStrikeAI, Apache-2.0) on the
+# cyber VM (10.0.10.100), one rootless podman container.
+#
+# The Kali flavor image carries the full offensive toolchain (nmap, nuclei,
+# sqlmap, ffuf, ...); switch to :latest (slim) in .env if the tools are ever
+# provided by an external MCP server instead.
+#
+# State lives in /srv/cyberstrike/data/* (bind-mounted), so image upgrades
+# (podman pull + podman-compose up -d) never touch config or databases.
+services:
+  cyberstrike-ai:
+    image: ${CSAI_IMAGE:-ghcr.io/sycun/cyberstrikeai:kali}
+    container_name: cyberstrike-ai
+    restart: unless-stopped
+    ports:
+      - "${CSAI_BIND_HOST:-0.0.0.0}:${CSAI_PORT:-8080}:8080"
+      # Uncomment when the built-in HTTP MCP server (mcp.enabled: true) is
+      # exposed to other LAN machines:
+      # - "127.0.0.1:8081:8081"
+    environment:
+      TZ: ${TZ:-UTC}
+      # Plain HTTP; TLS terminates at the media VM's nginx (sec.kebin.dev).
+      CYBERSTRIKE_HTTP: ${CYBERSTRIKE_HTTP:-true}
+    volumes:
+      - /srv/cyberstrike/data/config:/app/config
+      - /srv/cyberstrike/data/data:/app/data
+      - /srv/cyberstrike/data/chat_uploads:/app/chat_uploads
+      - /srv/cyberstrike/data/log:/app/log
+      - /srv/cyberstrike/data/tmp:/app/tmp
+      - /srv/cyberstrike/data/knowledge_base:/app/knowledge_base
+      # Uncomment if roles/skills/tool recipes/sub-agents are customized via
+      # the web UI and those edits must survive image upgrades:
+      # - /srv/cyberstrike/data/roles:/app/roles
+      # - /srv/cyberstrike/data/skills:/app/skills
+      # - /srv/cyberstrike/data/tools:/app/tools
+      - /srv/cyberstrike/data/agents:/app/agents
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    cap_add:
+      - NET_RAW
+    shm_size: "256m"

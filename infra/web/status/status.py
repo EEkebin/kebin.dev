@@ -40,6 +40,8 @@ SERVICES = {
     "qbittorrent": f"{MEDIA}:8080/",
     "tdarr":       f"{MEDIA}:8265/",
     "shelfmark":   f"{MEDIA}:8084/api/health",
+    # security
+    "security":    "http://10.0.10.100:8080/",
     # ai
     "code":        f"{AI}:4096/",
     "comfy":       f"{MEDIA}:8188/system_stats",

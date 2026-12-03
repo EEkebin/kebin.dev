@@ -1,0 +1,52 @@
+# CyberStrikeAI config for the cyber VM (10.0.10.100).
+#
+# The container entrypoint copies config.example.yaml into /app/config only
+# when this file is absent, so this file is the first-boot seed: it defines
+# the model channel the agents use out of the box. Later edits in the web UI
+# (System settings -> Model channels) rewrite this file in place and survive
+# image upgrades, because /app/config is bind-mounted from
+# /srv/cyberstrike/data/config.
+update:
+  repo: https://github.com/Sycun/CyberStrikeAI
+
+server:
+  host: 0.0.0.0
+  port: 8080
+  # Plain HTTP on the LAN; TLS terminates at the media VM's nginx
+  # (sec.kebin.dev), which also enforces the Tinyauth login.
+  tls_enabled: false
+  tls_auto_self_sign: false
+
+auth:
+  session_duration_hours: 24
+
+# Model channels. Add or change channels in the web UI (System settings ->
+# Model channels) and flip default_channel; multiple channels can coexist and
+# conversations pick one at start.
+ai:
+  default_channel: local-qwen
+  channels:
+    local-qwen:
+      name: Qwen 3.8 27B abliterated (llama-swap)
+      provider: openai_compatible
+      # llama-swap on the media VM serves the LAN unauthenticated on :8086.
+      base_url: http://10.0.10.30:8086/v1
+      api_key: local-llama-swap
+      model: qwen3.8-27b-abliterated
+      # This model carries a vision projector (mmproj) in llama-swap's config.
+      image_input: enabled
+      max_total_tokens: 200000
+      max_completion_tokens: 32768
+      context_window: 262144
+      context_profile: local_auto
+      reasoning:
+        mode: on
+        effort: high
+        profile: openai_compat
+
+# analyze_image tool: reuses the default channel (empty key/base_url = inherit).
+vision:
+  enabled: true
+  model: qwen3.8-27b-abliterated
+  api_key: ""
+  base_url: ""
