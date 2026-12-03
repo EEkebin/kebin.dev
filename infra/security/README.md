@@ -73,3 +73,12 @@ Once upstream publishes the GHCR image again, the upgrade collapses back to
 `podman pull ${CSAI_IMAGE} && systemctl --user restart cyberstrike`.
 
 Back up `/srv/cyberstrike/data/` before an upgrade if the database matters.
+
+## OSINT pipe
+
+`osint/` holds a self-hosted OSINT front-end ([web-check](https://github.com/lissy93/web-check)
++ theHarvester) wrapped as a streamable-HTTP MCP bridge and registered in
+CyberStrikeAI as the external MCP server **osint** (`osint_website` /
+`osint_domain`). It feeds the passive "wide" layer upstream of the agent's
+active recon. Deploy with `osint/deploy.sh` on the VM; see
+`osint/README.md` for topology, operations and tuning.
