@@ -19,7 +19,7 @@ LISTEN = ("127.0.0.1", 8765)
 TIMEOUT = 3
 CACHE_SECONDS = 30
 MEDIA = "http://10.0.10.30"
-AI = "http://10.0.10.100"
+AI = "http://127.0.0.1"
 
 SERVICES = {
     "share":       "http://127.0.0.1:8766/api/health",

@@ -15,6 +15,7 @@ echo "-- containers"
 podman auto-update 2>&1 | grep -vE '^\s*$' | sed 's/^/  /'
 podman image prune -f >/dev/null 2>&1 || true
 
+[ -x "$OC" ] || exit 0
 echo "-- opencode"
 before=$("$OC" --version 2>/dev/null | head -1)
 "$OC" upgrade >/dev/null 2>&1 || echo "  upgrade command failed, kept $before"
