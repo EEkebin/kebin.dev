@@ -16,6 +16,7 @@ Environment:
 
 import json
 import os
+import re
 import subprocess
 
 import httpx
@@ -207,42 +208,58 @@ def osint_website(url: str) -> str:
         return json.dumps({"error": f"web-check sweep failed: {e}", "target": url})
 
 
+HARVEST_DIR = "/app/harvest"
+
+
+def _harvest_item(v):
+    """theHarvester v4 emits some entries as dicts (people, asns); flatten for the summary."""
+    if isinstance(v, dict):
+        parts = [str(x) for x in v.values() if x not in (None, "")]
+        return ", ".join(parts) if parts else str(v)
+    return str(v)
+
+
 @mcp.tool()
 def osint_domain(domain: str) -> str:
-    """OSINT sweep of a domain via theHarvester: emails, people/first names,
-    subdomains and hostnames from Certificate Transparency logs, certspotter,
-    dnsdumpster, wayback and search engines. Returns a summarized JSON object."""
+    """OSINT sweep of a domain via theHarvester v4 (all passive sources: CT
+    logs, certspotter, crt.sh, dnsdumpster, wayback, search engines, and more):
+    emails, people, hostnames/subdomains, interesting URLs, ASNs. Returns a
+    summarized JSON object. Slower than osint_website (up to ~2-3 min)."""
     domain = domain.strip().lower().strip(".")
-    if not domain or " " in domain:
+    if not domain or " " in domain or "." not in domain:
         return json.dumps({"error": f"invalid domain: {domain!r}"})
+    # no dots in the base: theHarvester does rsplit('.', 1) on the -f value,
+    # so "kebin.dev" would land in kebin.json, not kebin.dev.json
+    base = os.path.join(HARVEST_DIR, re.sub(r"[^a-z0-9]", "_", domain))
     try:
+        os.makedirs(HARVEST_DIR, exist_ok=True)
+        for ext in (".json", ".xml"):
+            try:
+                os.remove(base + ext)
+            except OSError:
+                pass
         proc = subprocess.run(
-            ["theHarvester", "-d", domain, "-b", "all", "-f", "json", "-n"],
+            # v4 CLI: -f takes an output file BASE (writes <base>.json + <base>.xml),
+            # -q suppresses missing-API-key warnings. (-n means --dns-lookup in v4.)
+            ["theHarvester", "-d", domain, "-b", "all", "-q", "-f", base],
             capture_output=True, text=True, timeout=300,
         )
-        base = os.path.join(os.getcwd(), "results", f"{domain}.json")
-        if os.path.exists(base):
-            raw = json.load(open(base, encoding="utf-8"))
+        if os.path.exists(base + ".json"):
+            raw = json.load(open(base + ".json", encoding="utf-8"))
             out = {"domain": domain}
-            for key in ("emails", "subdomains", "people", "first_names", "pdfs", "shods"):
+            for key in ("emails", "hosts", "ips", "people", "interesting_urls",
+                        "linkedin_people", "twitter_people", "asns"):
                 if raw.get(key):
-                    items, extra = _clip(raw[key])
+                    items = [_harvest_item(x) for x in raw[key]]
+                    items, extra = _clip(items)
                     out[key] = items + ([f"+{extra} more"] if extra else [])
-            hosts = raw.get("hosts") or []
-            if hosts:
-                items, extra = _clip(hosts)
-                out["hosts"] = items + ([f"+{extra} more"] if extra else [])
-            dns = raw.get("dns") or {}
-            flat = []
-            for sub in dns.values():
-                if isinstance(sub, list):
-                    flat.extend(sub)
-            if flat:
-                items, extra = _clip(flat)
-                out["dns_extra"] = items + ([f"+{extra} more"] if extra else [])
+            if raw.get("shodan"):
+                out["shodan"] = _harvest_item(raw["shodan"])
             return json.dumps(out, ensure_ascii=False, indent=1)
         return json.dumps({"error": "theHarvester ran but produced no result file",
-                           "stdout_tail": (proc.stdout or "")[-400:], "stderr_tail": (proc.stderr or "")[-400:]})
+                           "returncode": proc.returncode,
+                           "stdout_tail": (proc.stdout or "")[-500:],
+                           "stderr_tail": (proc.stderr or "")[-500:]})
     except Exception as e:
         return json.dumps({"error": f"theHarvester failed: {e}", "domain": domain})
 
