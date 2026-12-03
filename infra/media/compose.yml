@@ -136,6 +136,7 @@ services:
   tdarr:
     image: ghcr.io/haveagitgat/tdarr:latest
     container_name: tdarr
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     environment:
       <<: *env
       UMASK_SET: "002"

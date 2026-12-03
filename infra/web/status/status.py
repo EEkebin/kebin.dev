@@ -56,7 +56,7 @@ SERVICES = {
 }
 
 GROUPS = {
-    "arr":    ["sonarr", "radarr", "prowlarr", "bazarr", "qbittorrent", "tdarr"],
+    "arr":    ["sonarr", "radarr", "prowlarr", "bazarr", "qbittorrent"],
     "media":  ["stream", "seerr", "vr"],
     "ai":     ["comfy", "search", "models", "artex"],
     "system": ["auth"],

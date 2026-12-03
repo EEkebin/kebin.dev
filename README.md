@@ -53,6 +53,7 @@ Turned off on 2026-12-02 on purpose, to stay off across reboots and weekly updat
 | Shelfmark (shelfmark.kebin.dev) | media VM | same |
 | Lidarr (lidarr.kebin.dev) | media VM | same; `rss-daily.sh` no longer pings it |
 | aria2 + AriaNg (downloads.kebin.dev) | media VM | same |
+| Tdarr (tdarr.kebin.dev), added 2026-12-02 | media VM | same |
 | archive.org helper (downloads.kebin.dev/ia/) | media VM | `media-ia-queue.service` disabled |
 | OpenCode web (code.kebin.dev) | ai VM | `opencode-web.service` disabled; `ai-update.sh` only restarts it when enabled. The CLI installers (kebin.dev/cli) are separate and still work |
 | Humanize (humanize.kebin.dev) | ai VM | `humanizer.service` disabled |

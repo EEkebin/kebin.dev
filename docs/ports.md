@@ -12,7 +12,7 @@
 | prowlarr.kebin.dev | 10.0.10.30:9696 | admin, behind Tinyauth, then the app's own login |
 | bazarr.kebin.dev | 10.0.10.30:6767 | admin, behind Tinyauth, then the app's own login |
 | qbittorrent.kebin.dev | 10.0.10.30:8080 | admin, behind Tinyauth, peer port 6881 tcp/udp is not forwarded |
-| tdarr.kebin.dev | 10.0.10.30:8265 | admin, behind Tinyauth (Tdarr has no login of its own) |
+| tdarr.kebin.dev | 10.0.10.30:8265 | admin, behind Tinyauth (Tdarr has no login of its own) **(turned off, see README)** |
 | music.kebin.dev | 10.0.10.30:4533 | Navidrome **(turned off, see README)** |
 | files.kebin.dev | 10.0.10.30:8090 | FileBrowser Quantum, uploads unlimited **(turned off, see README)** |
 | cloud.kebin.dev | 10.0.10.30:8081 | Nextcloud, uploads unlimited, well-known redirects for CalDAV/CardDAV **(turned off, see README)** |
