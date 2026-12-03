@@ -134,6 +134,16 @@ missing.
 - FastMCP v2+ dropped the mutable `mcp.settings`; host/port are passed to
   `mcp.run(transport="streamable-http", host=..., port=...)` (works on
   v1 and v2). Pinned nothing — the bridge rebuilds from source each deploy.
+- **Don't `pip install theHarvester` from PyPI** — that name is a 0.0.1
+  placeholder with no CLI (this bit us: `osint_domain` silently failed and
+  the agent fell back to manual probes). The real tool is installed from the
+  GitHub release tag (currently 4.11.1, requires Python >=3.12).
+- theHarvester **v4 CLI is not backward compatible**: `-f` now takes an
+  output file *base* (it writes `<base>.json` + `<base>.xml`) and strips the
+  last dot-segment of that base, and `-n` now means `--dns-lookup`. The
+  bridge therefore passes a dot-free absolute base (`/app/harvest/<domain>`)
+  and parses the v4 JSON keys (`emails`, `hosts`, `ips`, `people`,
+  `interesting_urls`, `asns`, ...).
 - The bridge is read-only: both tools return data, they never write to the
   target. That's why it's safe to auto-run, and why no HITL approval is
   required for it (it still shows a tool-call card, though).
