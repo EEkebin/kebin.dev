@@ -19,12 +19,25 @@ image is **built locally on the VM** from the v1.8.3 Dockerfile and tagged as
 `ghcr.io/sycun/cyberstrikeai:kali` — compose and .env stay unchanged. Source
 lives in `/srv/cyberstrike/src`.
 
+## Interface language
+
+The UI defaults to Chinese and the language choice is stored per-browser
+(localStorage), so it can't be pinned server-side. The fork's shipped English
+pack was incomplete (~350 `t()` keys missing, plus hardcoded Chinese on the
+dashboard and layout), so we keep `frontend-english.patch` in this directory:
+it adds the missing `en-US.json`/`zh-CN.json` entries and translates the
+hardcoded strings. The image is built with that patch applied and
+`--build-arg BUILD_FRONTEND=true`, which recompiles the frontend. To use
+English: sign in, click the **globe icon** in the top bar (or System settings
+-> Appearance) and pick **English**.
+
 ## Layout
 
 ```
 /srv/cyberstrike/compose.yml          container definition (this directory)
 /srv/cyberstrike/.env                 image, port, plain-HTTP switch (no secrets)
 /srv/cyberstrike/src/                 CyberStrikeAI v1.8.3 source (build context)
+/srv/cyberstrike/frontend-english.patch   English-UI patch, applied before each build
 /srv/cyberstrike/data/config/         config.yaml (model channels; seed from this repo)
 /srv/cyberstrike/data/data/           SQLite databases, Pi sessions, TLS dir
 /srv/cyberstrike/data/{chat_uploads,log,tmp,knowledge_base}/
@@ -48,10 +61,11 @@ systemctl --user status cyberstrike      # service state
 podman logs -f cyberstrike-ai            # container log (initial admin password is printed here)
 podman exec cyberstrike-ai cyberstrike-ai --reset-admin-password   # forgot the admin password
 
-# upgrade (local-build mode): refresh the source, rebuild, restart
+# upgrade (local-build mode): refresh the source, re-apply our patch, rebuild, restart
 cd /srv/cyberstrike && rm -rf src && mkdir src
 curl -fsSL https://github.com/Sycun/CyberStrikeAI/archive/refs/tags/v1.8.3.tar.gz | tar xz -C src --strip-components=1
-podman build --target kali -t ghcr.io/sycun/cyberstrikeai:kali src/
+( cd src && patch -p1 < ../frontend-english.patch )
+podman build --target kali --build-arg BUILD_FRONTEND=true -t ghcr.io/sycun/cyberstrikeai:kali src/
 systemctl --user restart cyberstrike
 ```
 

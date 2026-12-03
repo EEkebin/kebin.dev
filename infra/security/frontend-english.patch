@@ -1,0 +1,1778 @@
+diff -ruN csai-pristine/web/static/i18n/en-US.json csai-pw/web/static/i18n/en-US.json
+--- a/web/static/i18n/en-US.json	2026-12-02 00:12:36.000000000 -0800
++++ b/web/static/i18n/en-US.json	2026-12-03 09:10:18.334024251 -0800
+@@ -51,7 +51,15 @@
+     "justNow": "Just now",
+     "minutesAgo": "{{n}} min ago",
+     "hoursAgo": "{{n}} h ago",
+-    "daysAgo": "{{n}} d ago"
++    "daysAgo": "{{n}} d ago",
++    "disabled": "Disabled",
++    "downloadFailed": "Export failed",
++    "enabled": "Enabled",
++    "forbidden": "Your account does not have permission to access this page",
++    "no": "No",
++    "pageNotFound": "Page not found",
++    "pagePending": "Page not registered yet",
++    "yes": "Yes"
+   },
+   "header": {
+     "title": "CyberStrikeAI",
+@@ -99,7 +107,24 @@
+     "usernamePlaceholder": "admin",
+     "passwordLabel": "Password",
+     "passwordPlaceholder": "Enter password",
+-    "submit": "Sign in"
++    "submit": "Sign in",
++    "assessmentHint": "Planning, execution and human review, always under control",
++    "assessmentTitle": "Keep exploration moving",
++    "authorizedOnly": "Security testing only within explicitly authorized scope",
++    "evidenceHint": "Findings, sources and acceptance records are preserved",
++    "evidenceTitle": "Evidence-backed conclusions",
++    "headline": "Every exploration, fully traceable.",
++    "intro": "From goal scoping to evidence archival — your security research, in one workspace.",
++    "loginFailed": "Login failed",
++    "password": "Password",
++    "passwordRequired": "Enter your password",
++    "platformTagline": "AI-driven security research workspace",
++    "projectHint": "Targets, context and research progress shared across sessions",
++    "projectTitle": "Project-centered collaboration",
++    "username": "Username",
++    "usernameRequired": "Enter your username",
++    "welcome": "Welcome back",
++    "welcomeHint": "Sign in to your security workspace and continue exploring."
+   },
+   "update": {
+     "title": "One-Click Update",
+@@ -229,7 +254,8 @@
+     "adoptFailed": "Connecting failed: {{reason}}",
+     "adoptedNoPreviousCommit": "This is an adoption result: there was no git history before it, so there is no earlier commit to roll back to; the next update writes the first rollback point.",
+     "resultOverwrittenTitle": "Local files that were replaced (copies under overwritten/)",
+-    "rollbackItems": "Files that were not rolled back"
++    "rollbackItems": "Files that were not rolled back",
++    "restartPending": "Restart required to activate"
+   },
+   "nav": {
+     "security": "Security",
+@@ -270,7 +296,10 @@
+     "c2Profiles": "Traffic profiles",
+     "platformRbac": "Platform Access",
+     "deepAssessments": "Deep assessments",
+-    "pluginHub": "Plugin Hub"
++    "pluginHub": "Plugin Hub",
++    "collapse": "Collapse menu",
++    "groupWorkspace": "Workspace",
++    "navigation": "Navigation"
+   },
+   "navGroups": {
+     "workbench": "Workspace",
+@@ -292,7 +321,24 @@
+     "cacheComposition": "Input cache breakdown",
+     "cacheHit": "Cache hit rate",
+     "uncachedInput": "Input without cache reads",
+-    "cacheNote": "Cache reads are part of input, not added to the total again. Cache writes are listed separately."
++    "cacheNote": "Cache reads are part of input, not added to the total again. Cache writes are listed separately.",
++    "colDay": "Date",
++    "colModel": "Model",
++    "colTime": "Time",
++    "modelTitle": "By model",
++    "recentTitle": "Recent records",
++    "todayCache": "Cache hits today: {{rate}}",
++    "todayCalls": "{{calls}} model calls today",
++    "todayTotal": "{{total}} tokens today",
++    "trendTitle": "Daily usage",
++    "usageCacheRate": "Cache hit rate",
++    "usageCacheRead": "Cache reads",
++    "usageCacheWrite": "Cache writes",
++    "usageCalls": "Model calls",
++    "usageInput": "Input tokens",
++    "usageOutput": "Output tokens",
++    "usageReasoning": "Reasoning tokens",
++    "usageTotal": "Total tokens"
+   },
+   "dashboard": {
+     "title": "Dashboard",
+@@ -477,7 +523,10 @@
+     "usageShare": "Token share",
+     "usageTrend": "Daily token trend",
+     "usageFinal": "Completed",
+-    "usagePartial": "Partial usage"
++    "usagePartial": "Partial usage",
++    "capability": "Capabilities & runtime",
++    "projects": "Projects overview",
++    "toolsTop": "Top tool invocations"
+   },
+   "projects": {
+     "title": "Projects",
+@@ -794,7 +843,11 @@
+     "currentVersion": "Current version",
+     "linkVulnerability": "Link vulnerability",
+     "createVulnerabilityDraft": "Create vulnerability draft",
+-    "generatedFromFact": "Generated from project fact {{factKey}}"
++    "generatedFromFact": "Generated from project fact {{factKey}}",
++    "confirmationNote": "Review note",
++    "confirmationNotePlaceholder": "Explain why this fact is being marked as confirmed",
++    "confirmationNoteRequired": "Confirming a fact requires a review note",
++    "lessonsInject": "Inject active lessons into context"
+   },
+   "chat": {
+     "chooseWorkspace": "Choose the conversation workspace",
+@@ -1012,7 +1065,7 @@
+     "agentModePiSingle": "Single agent",
+     "agentModePiSingleHint": "Run a single agent using the runtime selected in Settings",
+     "agentModeDeep": "Deep (DeepAgent)",
+-    "agentModeDeepHint": "Pi 多代理 for complex security testing, multi-stage task delegation, and synthesis",
++    "agentModeDeepHint": "Pi multi-agent for complex security testing, multi-stage task delegation, and synthesis",
+     "agentModePlanExecuteLabel": "Plan-Execute",
+     "agentModePlanExecuteHint": "Plan → execute → replan (single executor with tools)",
+     "agentModeSupervisorLabel": "Supervisor (Expert routing)",
+@@ -1098,7 +1151,62 @@
+     "hitlTimeoutHint": "Unanswered requests are rejected automatically when time expires; approval cards show the countdown.",
+     "hitlStatusOff": "Human-in-the-loop: Off",
+     "rolePanelTitle": "Select role",
+-    "piUsageCacheWriteTokens": "Cache write tokens"
++    "piUsageCacheWriteTokens": "Cache write tokens",
++    "assistant": "Assistant",
++    "attachmentsLabel": "Attachments",
++    "batchDelete": "Delete selected",
++    "batchDeletePartial": "{{failed}} conversations failed to delete",
++    "batchDeleted": "Deleted {{count}} conversations",
++    "composerLabel": "Message",
++    "composerPlaceholder": "Describe the target, scope and requirements, or attach relevant material…",
++    "conversationHint": "Conversation history and tool executions are stored automatically",
++    "conversations": "Conversations",
++    "createFailed": "Failed to create conversation",
++    "created": "Conversation created",
++    "deleteConversationTitle": "Delete conversation",
++    "deleteFailed": "Failed to delete conversation",
++    "deleted": "Conversation deleted",
++    "emptyMessage": "Enter a message or add an attachment",
++    "filePrompt": "Please analyze the attachment I uploaded.",
++    "hitlApprove": "Approve",
++    "hitlApproved": "This call was approved",
++    "hitlComment": "Review comment (recommended when rejecting)",
++    "hitlDecisionFailed": "Failed to submit decision",
++    "hitlDismiss": "Dismiss",
++    "hitlDismissFailed": "Failed to dismiss approval",
++    "hitlDismissed": "Approval dismissed",
++    "hitlReject": "Reject",
++    "hitlRejected": "This call was rejected",
++    "loadEarlierMessages": "Show {{count}} earlier messages",
++    "newConversationHint": "Type a message to start a new conversation",
++    "noExecutePermission": "Your account lacks agent:execute permission, so sending is disabled.",
++    "noWritePermission": "Your account lacks chat:write permission, so sending is disabled.",
++    "pendingApprovals": "{{count}} pending approvals",
++    "pin": "Pin",
++    "pinFailed": "Failed to pin conversation",
++    "pinned": "Pinned",
++    "planDetails": "Details",
++    "planEmptyHint": "After the agent invokes task tools, the task board appears here.",
++    "planIdle": "No running tasks",
++    "planRunning": "Tasks running",
++    "planStep": "step {{step}}",
++    "planSummary": "{{total}} items, {{done}} completed",
++    "rawEvents": "Raw events for this turn",
++    "renamed": "Renamed",
++    "selectConversation": "Select a conversation",
++    "selectedCount": "{{count}} selected",
++    "sendHint": "Enter to send · Shift+Enter for a new line",
++    "showAllMessages": "Show all ({{total}} messages)",
++    "stop": "Stop",
++    "stopFailed": "Failed to request stop",
++    "stopRequested": "Stop requested for the task",
++    "streamFailed": "Streaming connection failed",
++    "turnDeleted": "Turn deleted",
++    "unpin": "Unpin",
++    "untitled": "Untitled conversation",
++    "welcomeHeading": "Let security exploration start with a conversation",
++    "welcomeScopeDescription": "Describe the test target and scope of authorization, or upload relevant material, to start.",
++    "you": "You"
+   },
+   "toolGuard": {
+     "invalidTestResponse": "The server returned an invalid test result",
+@@ -1190,7 +1298,12 @@
+     "testAllHint": "Tests all rules in their current order and enabled states. Does not save or execute tools.",
+     "singleMatched": "This rule matched",
+     "singleNotMatched": "This rule did not match",
+-    "singleResultHint": "This is a single-rule test. Actual blocking also depends on the global switch, enabled rules, and matching order."
++    "singleResultHint": "This is a single-rule test. Actual blocking also depends on the global switch, enabled rules, and matching order.",
++    "moveDown": "Move down",
++    "moveUp": "Move up",
++    "noPermission": "Your account lacks config:read permission, so interception rules cannot be loaded.",
++    "reloadConfirm": "You have unsaved changes; reloading will discard them. Continue?",
++    "reloadTitle": "Reload interception configuration"
+   },
+   "hitl": {
+     "pageTitle": "HITL approvals",
+@@ -1351,7 +1464,7 @@
+     "maxIterSummary": "Max iterations reached, generating summary...",
+     "analyzingRequestShort": "Analyzing your request...",
+     "analyzingRequestPlanning": "Analyzing your request and planning test strategy...",
+-    "startingPiDeepAgent": "Starting Pi 多代理...",
++    "startingPiDeepAgent": "Starting Pi multi-agent...",
+     "startingPiMultiAgent": "Starting Pi multi-agent...",
+     "agentName": "Pi agent: {{name}}",
+     "peAgentPlanner": "Planner",
+@@ -1490,7 +1603,8 @@
+     "updateTaskFailed": "Failed to update task",
+     "durationSeconds": "s",
+     "durationMinutes": "m",
+-    "durationHours": "h"
++    "durationHours": "h",
++    "pageDesc": "Batch task queues run sub-tasks in a concurrency pool; queue details show progress, single-item execution and results."
+   },
+   "infoCollect": {
+     "enterFofaQuery": "Enter FOFA query syntax",
+@@ -1544,7 +1658,11 @@
+     "providerReturnedFewer": "Provider returned {{count}}/{{expected}} rows",
+     "parseModalCancel": "Cancel",
+     "parseModalApply": "Fill into query",
+-    "parseModalApplyRun": "Fill and query"
++    "parseModalApplyRun": "Fill and query",
++    "detailTitle": "Result details",
++    "noImportPermission": "Your account lacks asset:write permission",
++    "permissionDenied": "Your account lacks fofa:execute permission",
++    "permissionDeniedHint": "Your account lacks fofa:execute permission: querying, column listing and import are unavailable. Ask an administrator to grant it."
+   },
+   "assets": {
+     "countryExample": "China",
+@@ -1820,7 +1938,21 @@
+     "mergeRequiresMultiple": "Select at least two duplicate assets",
+     "batchDelete": "Bulk delete…",
+     "responsibilityBusiness": "Ownership and business context",
+-    "responsibilityBusinessHint": "Use ownership and business priority to drive operations and risk ranking"
++    "responsibilityBusinessHint": "Use ownership and business priority to drive operations and risk ranking",
++    "assetType": "Type / protocol",
++    "deleted": "Asset deleted",
++    "exportAll": "Export all filtered results",
++    "filterTitle": "Filters",
++    "merge": "Merge",
++    "mergeHint": "One primary asset is kept; empty fields and tags from the others are merged in, then the merged records are deleted. Selected assets must share a domain, IP or host.",
++    "parseTarget": "Resolve asset address",
++    "previewLimitedShort": "Only the first 10 rows are shown; all {{count}} rows will be processed on submit",
++    "readDenied": "Your account lacks asset:read permission, so the asset library cannot be read. Ask an administrator to grant it.",
++    "recentAssets": "Recent assets",
++    "serviceTypes": "Service types",
++    "unbindProject": "Unbind project",
++    "viewProject": "View project",
++    "viewRelatedVulnerabilities": "View related vulnerabilities"
+   },
+   "vulnerability": {
+     "title": "Vulnerability Management",
+@@ -1969,7 +2101,31 @@
+     "colPerms": "Permissions",
+     "colOwner": "Owner",
+     "colGroup": "Group",
+-    "colType": "Type"
++    "colType": "Type",
++    "aiNoConversation": "No AI conversations",
++    "aiNoMessage": "No conversation messages",
++    "clearHistory": "Clear history",
++    "clearHistoryConfirm": "Clear the command history for this connection?",
++    "colCommand": "Command",
++    "colExecutedAt": "Executed at",
++    "colName": "Name",
++    "colSize": "Size",
++    "commandPlaceholder": "Type a command and press Enter to run",
++    "deleteHistory": "Delete this history entry",
++    "emptyDir": "Directory is empty",
++    "historyHint": "Only commands run on this connection in this browser are recorded",
++    "noHistory": "No command history",
++    "pageDesc": "Manage WebShell connections centrally; proxy command execution and browse target files",
++    "project": "Project",
++    "rerun": "Run again",
++    "runCommand": "Run",
++    "saveFailed": "Save failed",
++    "tabAiSessions": "AI sessions",
++    "tabHistory": "Command history",
++    "toastCreated": "Connection created",
++    "toastDeleted": "Connection deleted",
++    "toastUpdated": "Connection updated",
++    "webshellWriteRequired": "Your account lacks execution permission"
+   },
+   "mcp": {
+     "monitorTitle": "MCP Status Monitor",
+@@ -2081,7 +2237,9 @@
+       "audit": "Audit logs",
+       "storage": "Storage cleanup",
+       "update": "One-Click Update",
+-      "infocollect": "Asset management"
++      "infocollect": "Asset management",
++      "appearance": "Appearance",
++      "models": "Models & tools"
+     },
+     "infocollect": {
+       "title": "Asset management"
+@@ -2245,14 +2403,61 @@
+       "loadFailed": "Failed to load configuration",
+       "fillRequired": "Please fill in all required fields (marked with *)",
+       "applyFailed": "Failed to apply configuration",
+-      "applySuccess": "Configuration applied successfully!"
++      "applySuccess": "Configuration applied successfully!",
++      "appliedWithError": "Config was written to config.yaml, but applying it failed; some changes require a restart to take effect.",
++      "ignoredSections": "Ignored fields the backend does not accept: {{list}}"
+     },
+     "security": {
+       "changePassword": "Change password",
+       "fillPasswordHint": "Fill current and new password correctly. New password at least 8 characters, must match twice.",
+       "changePasswordFailed": "Failed to change password",
+       "passwordUpdated": "Password updated. Please sign in again with new password."
+-    }
++    },
++    "appearanceThemeDesc": "Theme and language are stored only in this browser (localStorage), not in server configuration.",
++    "applying": "Applying…",
++    "checkChannel": "Channel",
++    "currentTheme": "Currently effective",
++    "defaultChannel": "Default AI channel",
++    "filterAll": "All states",
++    "filterOff": "Disabled only",
++    "filterOn": "Enabled only",
++    "formatAndValidate": "Format & validate",
++    "jsonPanel": "Raw GET /config response (JSON, handy for checking field names)",
++    "jsonTitle": "Read-only reference",
++    "languageDesc": "Switches to a standalone language pack; missing entries fall back to Chinese.",
++    "languageTitle": "Interface language",
++    "lineCount": "{{count}} lines",
++    "overviewTitle": "Current configuration overview",
++    "pageDesc": "Configuration, model probing, token usage, storage cleanup, audit logs and UI preferences; each section loads independently, so one failing section does not affect the others.",
++    "paramDesc": "Description",
++    "paramName": "Parameter",
++    "paramRequired": "Required",
++    "paramType": "Type",
++    "permissionMissing": "Your account lacks the {{permission}} permission, so this section is unavailable.",
++    "rawTitle": "Raw YAML configuration",
++    "readOnlyHint": "Your account lacks config:write permission, so configuration is view-only.",
++    "saveAndApply": "Save & apply",
++    "saveTools": "Save tool switches",
++    "savedState": "In sync with the server",
++    "toolDescription": "Description",
++    "toolInternal": "Built-in",
++    "toolName": "Tool",
++    "toolNoSchema": "This tool declares no parameters (no parameter schema).",
++    "toolRoleOff": "Not enabled for the current role",
++    "toolSchema": "Parameters",
++    "toolSchemaJson": "JSON Schema",
++    "toolSchemaTitle": "Parameter definition · {{name}}",
++    "toolSearch": "Search by tool name or description",
++    "toolStatus": "Enabled",
++    "toolsDesc": "Switches are written by tool name to config.security.tools; external MCP tool states are written back to their MCP configuration. Changes apply immediately on save.",
++    "toolsEmpty": "No matching tools",
++    "toolsEnabled": "Enabled tools",
++    "toolsTitle": "Load tool list",
++    "toolsTotal": "{{total}} total, {{enabled}} enabled",
++    "unsaved": "Unsaved changes",
++    "unsavedShort": "Unsaved",
++    "usageDays": "Time range",
++    "visionLabel": "Vision model"
+   },
+   "auth": {
+     "sessionExpired": "Session expired, please sign in again",
+@@ -2263,7 +2468,21 @@
+     "usernameRequired": "Enter a username of at most 64 characters",
+     "loginFailedCheck": "Sign-in failed, please check the username or password",
+     "loginFailedRetry": "Sign-in failed, please try again later",
+-    "loggedOut": "Signed out"
++    "loggedOut": "Signed out",
++    "changeFailed": "Password change failed",
++    "changePassword": "Change password",
++    "confirmPassword": "Confirm new password",
++    "currentPassword": "Current password",
++    "logout": "Sign out",
++    "newPassword": "New password",
++    "passwordChanged": "Password updated",
++    "passwordMin": "At least 8 characters",
++    "passwordMismatch": "The two inputs do not match",
++    "rbacTitle": "Platform permissions",
++    "refreshSession": "Refresh session permissions",
++    "required": "Required",
++    "sessionRefreshed": "Session refreshed",
++    "userMenu": "User menu"
+   },
+   "knowledge": {
+     "title": "Knowledge Management",
+@@ -2278,7 +2497,8 @@
+     "deleteItemConfirm": "Delete this knowledge item?",
+     "notEnabledTitle": "Knowledge base function not enabled",
+     "notEnabledHint": "Please go to system settings to enable knowledge retrieval.",
+-    "goToSettings": "Go to settings"
++    "goToSettings": "Go to settings",
++    "retrievalLogsTitle": "Retrieval history"
+   },
+   "roles": {
+     "title": "Role Management",
+@@ -2352,7 +2572,8 @@
+     "lastCallTime": "Last Call Time",
+     "noCallRecords": "No Skills call records yet",
+     "loadStatsErrorShort": "Failed to load statistics",
+-    "loadCallStatsError": "Failed to load call statistics"
++    "loadCallStatsError": "Failed to load call statistics",
++    "managementTitle": "Skills management"
+   },
+   "apiDocs": {
+     "pageTitle": "API Docs - CyberStrikeAI",
+@@ -2767,7 +2988,11 @@
+     "durationMinutes": "{{minutes}} min {{seconds}} sec",
+     "durationMinutesOnly": "{{minutes}} min",
+     "durationHours": "{{hours}} hr {{minutes}} min",
+-    "durationHoursOnly": "{{hours}} hr"
++    "durationHoursOnly": "{{hours}} hr",
++    "blockedColumn": "Blocked",
++    "failedColumn": "Failed",
++    "failedMetric": "Failures",
++    "successColumn": "Succeeded"
+   },
+   "knowledgePage": {
+     "totalContent": "Total content",
+@@ -2947,7 +3172,14 @@
+     "editBinaryHint": "Binary files (images, archives, etc.) cannot be edited as text here. Use Download and open locally.",
+     "editUnavailable": "N/A",
+     "editTooLarge": "File exceeds 2MB and cannot be edited here. Download and edit locally.",
+-    "errorGeneric": "Something went wrong. Please try again."
++    "errorGeneric": "Something went wrong. Please try again.",
++    "delete": "Delete",
++    "deleted": "Deleted",
++    "enterFolder": "Enter",
++    "filterTitle": "Filter",
++    "listTitle": "Attachment list",
++    "preview": "Preview",
++    "previewTitle": "File preview"
+   },
+   "vulnerabilityPage": {
+     "archiveStatus": "Archive status",
+@@ -3117,7 +3349,30 @@
+     "exportFailedMessage": "Export failed",
+     "downloadFailed": "Download failed",
+     "assessmentTask": "Deep assessment",
+-    "assessmentStep": "Assessment step"
++    "assessmentStep": "Assessment step",
++    "allAssessments": "All assessments",
++    "allSeverities": "All severities",
++    "allSources": "All sources",
++    "allTaskTags": "All task tags",
++    "batchDeletePartial": "Deleted {{deleted}}, {{failed}} failed",
++    "deleteFiltered": "Delete filtered results",
++    "deleteFilteredTitle": "Delete current filtered results",
++    "deleteSuccess": "Deleted",
++    "deleteTitle": "Delete vulnerability",
++    "detailHost": "Host",
++    "detailRelations": "Relations",
++    "downloadHint": "The report is generated server-side from the current record and includes description, evidence and remediation advice.",
++    "exportSuccess": "Report download started",
++    "filterActive": "Filtered",
++    "fingerprint": "Deterministic fingerprint",
++    "listTitle": "Vulnerability records",
++    "noLinkedAssets": "No matching asset-library record",
++    "qualityReview": "Five-dimension adversarial review",
++    "rowView": "Details",
++    "saveSuccess": "Saved",
++    "selectedCount": "{{count}} selected",
++    "standaloneRecord": "Standalone record (no linked session)",
++    "tableSource": "Source"
+   },
+   "tasksPage": {
+     "statusFilter": "Status filter",
+@@ -3276,7 +3531,10 @@
+       "openai_models_max_context_length": "Maximum context length from the model API",
+       "openai_models_context_window": "Context window from the model API",
+       "omlx_models_status": "oMLX model status"
+-    }
++    },
++    "testVision": "Test vision model",
++    "visionSaved": "Vision model configuration saved and applied",
++    "windowConfigured": "Manually configured"
+   },
+   "updateUi": {
+     "pageHint": "Select Update to check the source and install any available version automatically.",
+@@ -3478,7 +3736,7 @@
+     "latestUserTailRunes": "Latest user input tail preview",
+     "latestUserTailRunesHint": "Tail characters kept visible to the model for oversized current user input.",
+     "multiAgentBatchUse": "Use multi-agent for batch task queues",
+-    "multiAgentBatchUseHint": "When enabled, each sub-task executed by queue in Task Management will run through Pi 多代理 (requires multi-agent).",
++    "multiAgentBatchUseHint": "When enabled, each sub-task executed by queue in Task Management will run through the Pi multi-agent (requires multi-agent).",
+     "enableKnowledge": "Enable knowledge retrieval",
+     "knowledgeBasePath": "Knowledge base path",
+     "knowledgeBasePathPlaceholder": "knowledge_base",
+@@ -3591,7 +3849,9 @@
+     "testErrorUnauthorized": "Authentication failed. Check the API Key.",
+     "testErrorForbidden": "Request denied. Check account permissions or model access.",
+     "testErrorModelUnavailable": "Model is unavailable or the model name is incorrect.",
+-    "testErrorBaseUrl": "Base URL is unavailable. Check that the endpoint is correct."
++    "testErrorBaseUrl": "Base URL is unavailable. Check that the endpoint is correct.",
++    "modelsList": "Fetch model list",
++    "test": "Test connection"
+   },
+   "settingsTerminal": {
+     "title": "Terminal",
+@@ -3669,7 +3929,8 @@
+     "cat.workflow_checkpoints": "Workflow checkpoints",
+     "catHint.workflow_checkpoints": "Workflow run checkpoints (data/workflow-checkpoints), only used to resume interrupted runs.",
+     "cat.diagnostic_logs": "Diagnostic logs",
+-    "catHint.diagnostic_logs": "Daily-rotated diagnostic logs (log/diagnostic-*.log)."
++    "catHint.diagnostic_logs": "Daily-rotated diagnostic logs (log/diagnostic-*.log).",
++    "categoriesTitle": "Category usage & retention policy"
+   },
+   "settingsAudit": {
+     "title": "Audit logs",
+@@ -4231,7 +4492,9 @@
+     "recommendation": "Recommendation",
+     "recommendationPlaceholder": "Write the concrete fix and retest criteria.",
+     "retestNotes": "Retest method",
+-    "retestNotesPlaceholder": "How to verify the fix, including expected status code, error message, or access-control result."
++    "retestNotesPlaceholder": "How to verify the fix, including expected status code, error message, or access-control result.",
++    "severityRequired": "Select a severity",
++    "titleRequired": "Enter a vulnerability title"
+   },
+   "vulnerabilityMd": {
+     "headingBasic": "Basic information",
+@@ -4650,14 +4913,20 @@
+       "graphCycle": "Workflow contains a cycle; keep it as a DAG",
+       "serverFailed": "Server graph validation failed",
+       "outputNeedsKey": "Output node {{label}} requires an output variable name"
+-    }
++    },
++    "processLibraryHint": "Workflow definitions are composed of nodes and edges and can be triggered on demand by roles or conversations.",
++    "runsPending": "Runs pending approval",
++    "searchPlaceholder": "Search workflows…",
++    "updated": "Updated",
++    "validate": "Validate graph definition"
+   },
+   "c2": {
+     "clipboardCopied": "Copied to clipboard",
+     "common": {
+       "justNow": "Just now",
+       "minutesAgo": "{{n}}m ago",
+-      "hoursAgo": "{{n}}h ago"
++      "hoursAgo": "{{n}}h ago",
++      "cancel": "Cancel"
+     },
+     "fmt": {
+       "durationMs": "{{n}}ms",
+@@ -4686,7 +4955,11 @@
+       "open": "Open",
+       "download": "Download",
+       "downloadOk": "Downloaded",
+-      "failed": "Failed"
++      "failed": "Failed",
++      "currentPath": "Current directory",
++      "filter": "Filter by name",
++      "go": "Go",
++      "writeRequired": "Your account lacks permission to dispatch tasks"
+     },
+     "listeners": {
+       "nameRequired": "Enter a listener name",
+@@ -4750,7 +5023,15 @@
+         "https_beacon": "HTTPS Beacon",
+         "tcp_reverse": "TCP Reverse",
+         "websocket": "WebSocket"
+-      }
++      },
++      "close": "Close",
++      "implantTokenHint": "This token is shown only once — save it now. A new one can be issued by recreating the listener.",
++      "implantTokenTitle": "Implant token",
++      "pageDesc": "Create and start/stop C2 listeners; state changes sync to the backend immediately",
++      "project": "Project",
++      "projectNone": "No project",
++      "save": "Save",
++      "statTotal": "Total listeners"
+     },
+     "sessions": {
+       "title": "Session Management",
+@@ -4855,7 +5136,14 @@
+       "confirmBatchDelete": "Delete {{n}} selected session(s)? Related tasks and file records will be removed.",
+       "confirmDeleteFiltered": "Delete all {{n}} session(s) in the current filter results?",
+       "toastSelectFirst": "Select at least one session to delete",
+-      "toastBatchDeleted": "Deleted {{n}} session(s)"
++      "toastBatchDeleted": "Deleted {{n}} session(s)",
++      "autoRefresh": "Auto-refresh",
++      "commandPlaceholder": "Type a command and press Enter to dispatch",
++      "infoMetadata": "Raw metadata",
++      "listCount": "{{n}} total",
++      "listener": "Listener",
++      "pageDesc": "View online sessions, dispatch commands, browse files and manage task history",
++      "writeRequired": "Your account lacks permission to dispatch tasks"
+     },
+     "tasks": {
+       "title": "Task Management",
+@@ -4931,7 +5219,25 @@
+       "filterSession": "Session ID",
+       "filterSessionPlaceholder": "s_xxxxxxxx",
+       "applyFilters": "Apply filters",
+-      "resetFilters": "Reset"
++      "resetFilters": "Reset",
++      "cancelFilters": "Cancel",
++      "close": "Close",
++      "createFailed": "Failed to dispatch task",
++      "createHint": "After queuing, the implant fetches the task on its next heartbeat; dangerous types may require human approval.",
++      "createSubmit": "Dispatch",
++      "createTitle": "Dispatch task",
++      "downloadOk": "Download started",
++      "downloadResult": "Result file",
++      "filterTitle": "Filter",
++      "labelExtraPayload": "Extra arguments (JSON, optional)",
++      "labelPath": "Path",
++      "labelTimeout": "Timeout (seconds)",
++      "listTitle": "Task list",
++      "pageDesc": "Filter tasks by status, type, session and time window; latest state polls every 5 seconds",
++      "toastCreated": "Task dispatched",
++      "toastWaited": "Latest task state fetched",
++      "waitBtn": "Wait for completion",
++      "waitTimeout": "Timed out waiting for the task to complete"
+     },
+     "payloads": {
+       "386": "386",
+@@ -4974,7 +5280,13 @@
+       "buildMetaOsArch": "OS: {{os}} | Arch: {{arch}}",
+       "buildSize": "Size: {{bytes}} bytes",
+       "clickToCopyTitle": "Click to copy",
+-      "toastDownloadQueued": "Download task queued"
++      "toastDownloadQueued": "Download task queued",
++      "artifacts": "Build artifacts for this session",
++      "fileName": "File",
++      "invalidArtifact": "This artifact cannot be downloaded",
++      "noArtifacts": "No build artifacts",
++      "pageDesc": "Generate one-line reverse commands, or cross-compile full Beacon binaries",
++      "size": "Size"
+     },
+     "events": {
+       "title": "Event Audit",
+@@ -5023,7 +5335,11 @@
+       "colTask": "Task",
+       "colId": "Event ID",
+       "detailTitle": "Event details",
+-      "detailData": "Additional data"
++      "detailData": "Additional data",
++      "filterTitle": "Filter",
++      "listTitle": "Event list",
++      "pageDesc": "Audits for listeners, sessions, tasks and OPSEC events; auto-refreshes every 5 seconds",
++      "view": "View"
+     },
+     "profiles": {
+       "title": "Malleable Profile",
+@@ -5053,7 +5369,24 @@
+       "toastCreated": "Profile created",
+       "toastDeleted": "Profile deleted",
+       "confirmDelete": "Delete this profile?",
+-      "submitCreate": "Create"
++      "submitCreate": "Create",
++      "bodyTemplate": "Response body template",
++      "close": "Collapse",
++      "createdAt": "Created at",
++      "detailTitle": "Profile details",
++      "edit": "Edit",
++      "editTitle": "Edit profile",
++      "listTitle": "Profile list",
++      "pageDesc": "Maintain UA, URI and response-header templates for HTTP/HTTPS beacons",
++      "requestHeadersJson": "Custom request headers (JSON)",
++      "save": "Save",
++      "saveFailed": "Failed to save profile",
++      "toastUpdated": "Profile updated",
++      "total": "Total profiles",
++      "view": "View",
++      "withHeaders": "Custom response headers",
++      "withJitter": "Enable jitter",
++      "withUris": "Custom URIs"
+     }
+   },
+   "rbac": {
+@@ -5982,7 +6315,18 @@
+     "stepChanged": "This step executed again during review. Check its latest receipts before confirming.",
+     "noMatchingSteps": "No intents match the current filters.",
+     "noBlockedIntents": "No individual intent is blocked. See the assessment-level reason above.",
+-    "viewBlocker": "View blocking reason"
++    "viewBlocker": "View blocking reason",
++    "assetScope": "Asset scope",
++    "controlFailed": "Action failed",
++    "createdAt": "Created at",
++    "deleteFailed": "Delete failed",
++    "deleted": "Deleted",
++    "listTitle": "Assessment list",
++    "noFacts": "No fact records yet.",
++    "noIntents": "No intents yet; the planner generates exploration directions as the assessment runs.",
++    "noiseProfile": "Task rate / noise profile",
++    "reportTitle": "Assessment report",
++    "saveFailed": "Creation failed"
+   },
+   "assessmentFindingLinks": {
+     "source": "Source assessment",
+@@ -6196,5 +6540,8 @@
+     "retryInstallOrStart": "Retry Install / Start",
+     "handoffToAgent": "Handed off setup task to CSAI Agent — opening Chat workspace…",
+     "handoffTroubleshoot": "Handed off troubleshooting task to CSAI Agent — opening Chat workspace…"
++  },
++  "agents": {
++    "title": "Agents"
+   }
+ }
+diff -ruN csai-pristine/web/static/i18n/zh-CN.json csai-pw/web/static/i18n/zh-CN.json
+--- a/web/static/i18n/zh-CN.json	2026-12-02 00:12:36.000000000 -0800
++++ b/web/static/i18n/zh-CN.json	2026-12-03 09:10:18.343024245 -0800
+@@ -51,7 +51,15 @@
+     "justNow": "刚刚",
+     "minutesAgo": "{{n}} 分钟前",
+     "hoursAgo": "{{n}} 小时前",
+-    "daysAgo": "{{n}} 天前"
++    "daysAgo": "{{n}} 天前",
++    "disabled": "未启用",
++    "downloadFailed": "导出失败",
++    "enabled": "已启用",
++    "forbidden": "当前账号没有访问该页面的权限",
++    "no": "否",
++    "pageNotFound": "页面不存在",
++    "pagePending": "页面尚未注册",
++    "yes": "是"
+   },
+   "header": {
+     "title": "CyberStrikeAI",
+@@ -99,7 +107,24 @@
+     "usernamePlaceholder": "admin",
+     "passwordLabel": "密码",
+     "passwordPlaceholder": "输入登录密码",
+-    "submit": "登录"
++    "submit": "登录",
++    "assessmentHint": "规划、执行与人工复核，始终保持可控",
++    "assessmentTitle": "让探索持续推进",
++    "authorizedOnly": "仅在明确授权的范围内开展安全测试",
++    "evidenceHint": "保留发现、来源与验收记录",
++    "evidenceTitle": "以证据支撑结论",
++    "headline": "让每一次探索，都有据可循。",
++    "intro": "从目标梳理到证据归档，在一个工作台中完成你的安全研究。",
++    "loginFailed": "登录失败",
++    "password": "密码",
++    "passwordRequired": "请输入密码",
++    "platformTagline": "AI 驱动的安全研究工作台",
++    "projectHint": "跨会话共享目标、上下文与研究进展",
++    "projectTitle": "围绕项目协作",
++    "username": "用户名",
++    "usernameRequired": "请输入用户名",
++    "welcome": "欢迎回来",
++    "welcomeHint": "登录你的安全工作台，继续探索。"
+   },
+   "update": {
+     "title": "一键更新",
+@@ -229,7 +254,8 @@
+     "adoptFailed": "接入失败：{{reason}}",
+     "adoptedNoPreviousCommit": "这是「接入」结果：接入前没有 git 历史，因此没有上一提交可回滚；下一次更新会写下第一个回滚点。",
+     "resultOverwrittenTitle": "被替换的本机文件（备份在 overwritten/ 下）",
+-    "rollbackItems": "未能回滚的文件"
++    "rollbackItems": "未能回滚的文件",
++    "restartPending": "需重启激活"
+   },
+   "nav": {
+     "security": "安全防护",
+@@ -270,7 +296,10 @@
+     "c2Profiles": "流量伪装",
+     "platformRbac": "平台权限",
+     "deepAssessments": "深度测评",
+-    "pluginHub": "能力平台"
++    "pluginHub": "能力平台",
++    "collapse": "收起菜单",
++    "groupWorkspace": "工作台",
++    "navigation": "导航"
+   },
+   "navGroups": {
+     "workbench": "工作台",
+@@ -292,7 +321,24 @@
+     "cacheComposition": "输入缓存构成",
+     "cacheHit": "缓存命中率",
+     "uncachedInput": "未命中缓存的输入",
+-    "cacheNote": "缓存读取是输入的一部分，不重复计入总量。缓存写入单独列示。"
++    "cacheNote": "缓存读取是输入的一部分，不重复计入总量。缓存写入单独列示。",
++    "colDay": "日期",
++    "colModel": "模型",
++    "colTime": "时间",
++    "modelTitle": "按模型",
++    "recentTitle": "最近记录",
++    "todayCache": "今日缓存命中 {{rate}}",
++    "todayCalls": "今日 {{calls}} 次模型调用",
++    "todayTotal": "今日 {{total}} tokens",
++    "trendTitle": "每日用量",
++    "usageCacheRate": "缓存命中率",
++    "usageCacheRead": "缓存读取",
++    "usageCacheWrite": "缓存写入",
++    "usageCalls": "模型调用",
++    "usageInput": "输入 Token",
++    "usageOutput": "输出 Token",
++    "usageReasoning": "推理 Token",
++    "usageTotal": "总 Token"
+   },
+   "dashboard": {
+     "title": "仪表盘",
+@@ -465,7 +511,10 @@
+     "usageShare": "用量占比",
+     "usageTrend": "每日用量趋势",
+     "usageFinal": "已完成",
+-    "usagePartial": "部分用量"
++    "usagePartial": "部分用量",
++    "capability": "能力与运行态",
++    "projects": "项目概览",
++    "toolsTop": "工具调用 Top"
+   },
+   "projects": {
+     "title": "项目管理",
+@@ -782,7 +831,11 @@
+     "currentVersion": "当前版本",
+     "linkVulnerability": "关联漏洞",
+     "createVulnerabilityDraft": "生成漏洞草稿",
+-    "generatedFromFact": "由项目事实 {{factKey}} 生成"
++    "generatedFromFact": "由项目事实 {{factKey}} 生成",
++    "confirmationNote": "审核说明",
++    "confirmationNotePlaceholder": "说明为何把这条事实标为已确认",
++    "confirmationNoteRequired": "升级为已确认需要审核说明",
++    "lessonsInject": "注入活跃经验到上下文"
+   },
+   "chat": {
+     "chooseWorkspace": "选择会话工作区",
+@@ -1086,7 +1139,62 @@
+     "hitlTimeoutHint": "到期未处理将自动拒绝；审批卡片会显示倒计时。",
+     "hitlStatusOff": "人机协同：关闭",
+     "rolePanelTitle": "选择角色",
+-    "piUsageCacheWriteTokens": "缓存写入 tokens"
++    "piUsageCacheWriteTokens": "缓存写入 tokens",
++    "assistant": "助手",
++    "attachmentsLabel": "附件",
++    "batchDelete": "批量删除",
++    "batchDeletePartial": "有 {{failed}} 个对话删除失败",
++    "batchDeleted": "已删除 {{count}} 个对话",
++    "composerLabel": "对话内容",
++    "composerPlaceholder": "描述目标、授权范围与需求，或附上相关材料…",
++    "conversationHint": "会话历史与工具执行过程会自动落库",
++    "conversations": "会话",
++    "createFailed": "创建对话失败",
++    "created": "已创建对话",
++    "deleteConversationTitle": "删除对话",
++    "deleteFailed": "删除对话失败",
++    "deleted": "已删除对话",
++    "emptyMessage": "请输入内容或添加附件",
++    "filePrompt": "请解析我上传的附件。",
++    "hitlApprove": "批准",
++    "hitlApproved": "已批准本次调用",
++    "hitlComment": "审批备注（拒绝时建议填写原因）",
++    "hitlDecisionFailed": "提交审批失败",
++    "hitlDismiss": "忽略",
++    "hitlDismissFailed": "忽略审批失败",
++    "hitlDismissed": "已忽略该审批",
++    "hitlReject": "拒绝",
++    "hitlRejected": "已拒绝本次调用",
++    "loadEarlierMessages": "显示更早的 {{count}} 条消息",
++    "newConversationHint": "输入内容即可创建新对话",
++    "noExecutePermission": "当前账号没有智能体执行权限（agent:execute），发送已禁用。",
++    "noWritePermission": "当前账号没有对话写入权限（chat:write），发送已禁用。",
++    "pendingApprovals": "待审批 {{count}}",
++    "pin": "置顶",
++    "pinFailed": "置顶操作失败",
++    "pinned": "已置顶",
++    "planDetails": "详情",
++    "planEmptyHint": "代理调用任务工具后，这里会显示任务看板。",
++    "planIdle": "当前没有运行中的任务",
++    "planRunning": "任务执行中",
++    "planStep": "第 {{step}} 步",
++    "planSummary": "共 {{total}} 项，已完成 {{done}} 项",
++    "rawEvents": "本轮原始事件",
++    "renamed": "已重命名",
++    "selectConversation": "选择对话",
++    "selectedCount": "已选 {{count}}",
++    "sendHint": "Enter 发送 · Shift+Enter 换行",
++    "showAllMessages": "显示全部（共 {{total}} 条）",
++    "stop": "停止",
++    "stopFailed": "停止请求失败",
++    "stopRequested": "已请求停止任务",
++    "streamFailed": "流式连接失败",
++    "turnDeleted": "已删除该轮",
++    "unpin": "取消置顶",
++    "untitled": "未命名对话",
++    "welcomeHeading": "让安全探索，从对话开始",
++    "welcomeScopeDescription": "描述测试目标与授权范围，或上传相关材料，即可开始对话。",
++    "you": "我"
+   },
+   "toolGuard": {
+     "invalidTestResponse": "服务端返回的测试结果格式不正确",
+@@ -1178,7 +1286,12 @@
+     "testAllHint": "按当前顺序与启停状态验证全部规则，不保存、不执行工具。",
+     "singleMatched": "本条规则匹配成功",
+     "singleNotMatched": "本条规则未匹配",
+-    "singleResultHint": "这是单条规则验证结果，实际拦截还取决于总开关、规则启停和匹配顺序。"
++    "singleResultHint": "这是单条规则验证结果，实际拦截还取决于总开关、规则启停和匹配顺序。",
++    "moveDown": "下移",
++    "moveUp": "上移",
++    "noPermission": "当前账号缺少 config:read 权限，无法读取拦截配置。",
++    "reloadConfirm": "当前有未保存修改，重新加载会丢弃这些修改。确认继续？",
++    "reloadTitle": "重新加载拦截配置"
+   },
+   "hitl": {
+     "pageTitle": "人机协同审批",
+@@ -1478,7 +1591,8 @@
+     "updateTaskFailed": "更新任务失败",
+     "durationSeconds": "秒",
+     "durationMinutes": "分",
+-    "durationHours": "小时"
++    "durationHours": "小时",
++    "pageDesc": "批量任务队列按并发池执行子任务；队列详情可查看进度、单条执行与结果。"
+   },
+   "infoCollect": {
+     "enterFofaQuery": "请输入 FOFA 查询语法",
+@@ -1532,7 +1646,11 @@
+     "providerReturnedFewer": "上游实际返回 {{count}}/{{expected}} 条",
+     "parseModalCancel": "取消",
+     "parseModalApply": "填入查询框",
+-    "parseModalApplyRun": "填入并查询"
++    "parseModalApplyRun": "填入并查询",
++    "detailTitle": "结果详情",
++    "noImportPermission": "当前账号没有 asset:write 权限",
++    "permissionDenied": "当前账号没有 fofa:execute 权限",
++    "permissionDeniedHint": "当前账号没有 fofa:execute 权限：查询、列字段与入库操作不可用，请联系管理员授权。"
+   },
+   "assets": {
+     "countryExample": "中国",
+@@ -1808,7 +1926,21 @@
+     "mergeRequiresMultiple": "请至少选择两个重复资产",
+     "batchDelete": "批量删除…",
+     "responsibilityBusiness": "责任与业务属性",
+-    "responsibilityBusinessHint": "用于资产归属、运营分级与风险排序"
++    "responsibilityBusinessHint": "用于资产归属、运营分级与风险排序",
++    "assetType": "类型 / 协议",
++    "deleted": "资产已删除",
++    "exportAll": "导出全部筛选结果",
++    "filterTitle": "筛选条件",
++    "merge": "合并",
++    "mergeHint": "将保留一个主资产，其余资产的空字段与标签会合并进来，然后删除被合并记录。所选资产必须共享域名、IP 或 Host。",
++    "parseTarget": "解析资产地址",
++    "previewLimitedShort": "仅展示前 10 行；提交时将处理全部 {{count}} 行",
++    "readDenied": "当前账号没有 asset:read 权限，无法读取资产库；请联系管理员授权。",
++    "recentAssets": "最近资产",
++    "serviceTypes": "服务类型",
++    "unbindProject": "解除绑定",
++    "viewProject": "查看项目",
++    "viewRelatedVulnerabilities": "查看关联漏洞"
+   },
+   "vulnerability": {
+     "title": "漏洞管理",
+@@ -1957,7 +2089,31 @@
+     "colPerms": "权限",
+     "colOwner": "所有者",
+     "colGroup": "用户组",
+-    "colType": "类型"
++    "colType": "类型",
++    "aiNoConversation": "暂无 AI 会话",
++    "aiNoMessage": "暂无对话消息",
++    "clearHistory": "清空历史",
++    "clearHistoryConfirm": "确定清空该连接的命令历史？",
++    "colCommand": "命令",
++    "colExecutedAt": "执行时间",
++    "colName": "名称",
++    "colSize": "大小",
++    "commandPlaceholder": "输入命令后回车执行",
++    "deleteHistory": "删除该条历史",
++    "emptyDir": "目录为空",
++    "historyHint": "仅记录本连接在当前浏览器执行过的命令",
++    "noHistory": "暂无命令历史",
++    "pageDesc": "统一管理 WebShell 连接，代理执行命令并浏览目标文件",
++    "project": "所属项目",
++    "rerun": "再执行",
++    "runCommand": "执行",
++    "saveFailed": "保存失败",
++    "tabAiSessions": "AI 会话",
++    "tabHistory": "命令历史",
++    "toastCreated": "连接已创建",
++    "toastDeleted": "连接已删除",
++    "toastUpdated": "连接已更新",
++    "webshellWriteRequired": "当前账号没有执行权限"
+   },
+   "mcp": {
+     "monitorTitle": "MCP 状态监控",
+@@ -2069,7 +2225,9 @@
+       "audit": "日志审计",
+       "storage": "存储清理",
+       "update": "一键更新",
+-      "infocollect": "资产管理"
++      "infocollect": "资产管理",
++      "appearance": "外观",
++      "models": "模型与工具"
+     },
+     "infocollect": {
+       "title": "资产管理"
+@@ -2233,14 +2391,61 @@
+       "loadFailed": "加载配置失败",
+       "fillRequired": "请填写所有必填字段（标记为 * 的字段）",
+       "applyFailed": "应用配置失败",
+-      "applySuccess": "配置已成功应用！"
++      "applySuccess": "配置已成功应用！",
++      "appliedWithError": "配置已写入 config.yaml，但应用失败；部分改动需要重启后才能生效。",
++      "ignoredSections": "已忽略后端不接收的字段：{{list}}"
+     },
+     "security": {
+       "changePassword": "修改密码",
+       "fillPasswordHint": "请正确填写当前密码和新密码，新密码至少 8 位且需要两次输入一致。",
+       "changePasswordFailed": "修改密码失败",
+       "passwordUpdated": "密码已更新，请使用新密码重新登录。"
+-    }
++    },
++    "appearanceThemeDesc": "主题与语言只保存在当前浏览器（localStorage），不会写入服务端配置。",
++    "applying": "正在应用…",
++    "checkChannel": "通道",
++    "currentTheme": "当前生效",
++    "defaultChannel": "默认 AI 通道",
++    "filterAll": "全部状态",
++    "filterOff": "仅已停用",
++    "filterOn": "仅已启用",
++    "formatAndValidate": "格式化并校验",
++    "jsonPanel": "GET /config 原始响应（JSON，便于核对字段名）",
++    "jsonTitle": "只读参考",
++    "languageDesc": "切换到独立语言包；缺失词条回落到中文。",
++    "languageTitle": "界面语言",
++    "lineCount": "{{count}} 行",
++    "overviewTitle": "当前配置概览",
++    "pageDesc": "配置、模型探测、Token 用量、存储清理、审计日志与界面偏好；每个分区独立加载，单区失败不影响其他分区。",
++    "paramDesc": "说明",
++    "paramName": "参数",
++    "paramRequired": "必填",
++    "paramType": "类型",
++    "permissionMissing": "当前账号缺少 {{permission}} 权限，无法访问该分区。",
++    "rawTitle": "原始 YAML 配置",
++    "readOnlyHint": "当前账号没有 config:write 权限，只能查看配置，无法保存。",
++    "saveAndApply": "保存并应用",
++    "saveTools": "保存工具开关",
++    "savedState": "已与服务端同步",
++    "toolDescription": "说明",
++    "toolInternal": "内置",
++    "toolName": "工具",
++    "toolNoSchema": "该工具没有声明参数（无参数 Schema）。",
++    "toolRoleOff": "当前角色未启用",
++    "toolSchema": "参数",
++    "toolSchemaJson": "JSON Schema",
++    "toolSchemaTitle": "参数定义 · {{name}}",
++    "toolSearch": "按工具名或说明搜索",
++    "toolStatus": "启用",
++    "toolsDesc": "开关按工具名写入 config.security.tools；外部 MCP 工具的状态写回对应 MCP 配置。保存后立即应用。",
++    "toolsEmpty": "没有匹配的工具",
++    "toolsEnabled": "已启用工具",
++    "toolsTitle": "读取工具列表",
++    "toolsTotal": "共 {{total}} 个，已启用 {{enabled}} 个",
++    "unsaved": "有未保存修改",
++    "unsavedShort": "未保存",
++    "usageDays": "时间范围",
++    "visionLabel": "视觉模型"
+   },
+   "auth": {
+     "sessionExpired": "认证已过期，请重新登录",
+@@ -2251,7 +2456,21 @@
+     "usernameRequired": "用户名不能为空，且不能超过 64 个字符",
+     "loginFailedCheck": "登录失败，请检查用户名或密码",
+     "loginFailedRetry": "登录失败，请稍后重试",
+-    "loggedOut": "已退出登录"
++    "loggedOut": "已退出登录",
++    "changeFailed": "修改密码失败",
++    "changePassword": "修改密码",
++    "confirmPassword": "确认新密码",
++    "currentPassword": "当前密码",
++    "logout": "退出登录",
++    "newPassword": "新密码",
++    "passwordChanged": "密码已更新",
++    "passwordMin": "至少 8 位",
++    "passwordMismatch": "两次输入不一致",
++    "rbacTitle": "平台权限",
++    "refreshSession": "刷新会话权限",
++    "required": "必填",
++    "sessionRefreshed": "会话已刷新",
++    "userMenu": "用户菜单"
+   },
+   "knowledge": {
+     "title": "知识管理",
+@@ -2266,7 +2485,8 @@
+     "deleteItemConfirm": "确定要删除这个知识项吗？",
+     "notEnabledTitle": "知识库功能未启用",
+     "notEnabledHint": "请前往系统设置启用知识检索功能",
+-    "goToSettings": "前往设置"
++    "goToSettings": "前往设置",
++    "retrievalLogsTitle": "检索历史"
+   },
+   "roles": {
+     "title": "角色管理",
+@@ -2340,7 +2560,8 @@
+     "lastCallTime": "最后调用时间",
+     "noCallRecords": "暂无Skills调用记录",
+     "loadStatsErrorShort": "无法加载统计信息",
+-    "loadCallStatsError": "无法加载调用统计"
++    "loadCallStatsError": "无法加载调用统计",
++    "managementTitle": "技能管理"
+   },
+   "apiDocs": {
+     "pageTitle": "API 文档 - CyberStrikeAI",
+@@ -2755,7 +2976,11 @@
+     "durationMinutes": "{{minutes}} 分 {{seconds}} 秒",
+     "durationMinutesOnly": "{{minutes}} 分",
+     "durationHours": "{{hours}} 小时 {{minutes}} 分",
+-    "durationHoursOnly": "{{hours}} 小时"
++    "durationHoursOnly": "{{hours}} 小时",
++    "blockedColumn": "拦截",
++    "failedColumn": "失败",
++    "failedMetric": "失败数",
++    "successColumn": "成功"
+   },
+   "knowledgePage": {
+     "totalContent": "总内容",
+@@ -2935,7 +3160,14 @@
+     "editBinaryHint": "图片、压缩包等二进制文件无法在此以文本方式编辑，请使用「下载」后在本地查看或处理。",
+     "editUnavailable": "不可编辑",
+     "editTooLarge": "文件超过 2MB，无法在此编辑，请下载后本地处理。",
+-    "errorGeneric": "操作失败，请稍后重试。"
++    "errorGeneric": "操作失败，请稍后重试。",
++    "delete": "删除",
++    "deleted": "已删除",
++    "enterFolder": "进入",
++    "filterTitle": "筛选",
++    "listTitle": "附件列表",
++    "preview": "预览",
++    "previewTitle": "文件预览"
+   },
+   "vulnerabilityPage": {
+     "archiveStatus": "归档状态",
+@@ -3105,7 +3337,30 @@
+     "exportFailedMessage": "导出失败",
+     "downloadFailed": "下载失败",
+     "assessmentTask": "深度测评",
+-    "assessmentStep": "测评步骤"
++    "assessmentStep": "测评步骤",
++    "allAssessments": "全部测评",
++    "allSeverities": "全部级别",
++    "allSources": "全部来源",
++    "allTaskTags": "全部任务标签",
++    "batchDeletePartial": "已删除 {{deleted}} 条，{{failed}} 条失败",
++    "deleteFiltered": "删除筛选结果",
++    "deleteFilteredTitle": "删除当前筛选结果",
++    "deleteSuccess": "已删除",
++    "deleteTitle": "删除漏洞",
++    "detailHost": "宿主",
++    "detailRelations": "关联",
++    "downloadHint": "报告由服务端按当前记录生成，包含描述、证据与修复建议。",
++    "exportSuccess": "报告已开始下载",
++    "filterActive": "已筛选",
++    "fingerprint": "确定性指纹",
++    "listTitle": "漏洞记录",
++    "noLinkedAssets": "未匹配到资产库记录",
++    "qualityReview": "五维对抗复核",
++    "rowView": "详情",
++    "saveSuccess": "已保存",
++    "selectedCount": "已选 {{count}} 项",
++    "standaloneRecord": "独立记录（无关联会话）",
++    "tableSource": "来源"
+   },
+   "tasksPage": {
+     "statusFilter": "状态筛选",
+@@ -3264,7 +3519,10 @@
+       "openai_models_max_context_length": "模型接口返回的最大上下文长度",
+       "openai_models_context_window": "模型接口返回的上下文窗口",
+       "omlx_models_status": "oMLX 模型状态"
+-    }
++    },
++    "testVision": "测试视觉模型",
++    "visionSaved": "视觉模型配置已保存并应用",
++    "windowConfigured": "手动配置"
+   },
+   "updateUi": {
+     "pageHint": "点击「更新」会检查更新源，并自动安装可用版本。",
+@@ -3579,7 +3837,9 @@
+     "testErrorUnauthorized": "认证失败，请检查 API Key",
+     "testErrorForbidden": "请求被拒绝，请检查账号权限或模型访问权限",
+     "testErrorModelUnavailable": "模型不可用或模型名不正确，请检查模型名称",
+-    "testErrorBaseUrl": "Base URL 不可用，请检查地址是否正确"
++    "testErrorBaseUrl": "Base URL 不可用，请检查地址是否正确",
++    "modelsList": "获取模型列表",
++    "test": "测试连接"
+   },
+   "settingsTerminal": {
+     "title": "终端",
+@@ -3657,7 +3917,8 @@
+     "cat.workflow_checkpoints": "工作流检查点",
+     "catHint.workflow_checkpoints": "工作流运行断点文件（data/workflow-checkpoints），仅用于恢复中断的运行。",
+     "cat.diagnostic_logs": "诊断日志",
+-    "catHint.diagnostic_logs": "按天轮转的诊断日志（log/diagnostic-*.log）。"
++    "catHint.diagnostic_logs": "按天轮转的诊断日志（log/diagnostic-*.log）。",
++    "categoriesTitle": "分类占用与保留策略"
+   },
+   "settingsAudit": {
+     "title": "日志审计",
+@@ -4219,7 +4480,9 @@
+     "recommendation": "修复建议",
+     "recommendationPlaceholder": "写具体修复点和复测标准。",
+     "retestNotes": "复测方式",
+-    "retestNotesPlaceholder": "修复后如何验证漏洞已关闭，包括应返回的状态码、错误信息或访问控制结果。"
++    "retestNotesPlaceholder": "修复后如何验证漏洞已关闭，包括应返回的状态码、错误信息或访问控制结果。",
++    "severityRequired": "请选择严重程度",
++    "titleRequired": "请填写漏洞标题"
+   },
+   "vulnerabilityMd": {
+     "headingBasic": "基本信息",
+@@ -4638,14 +4901,20 @@
+       "graphCycle": "工作流存在环路，请保持 DAG",
+       "serverFailed": "后端图校验失败",
+       "outputNeedsKey": "输出节点 {{label}} 需要输出变量名"
+-    }
++    },
++    "processLibraryHint": "工作流定义由节点与连线组成，可被角色或对话按需触发。",
++    "runsPending": "待审批运行",
++    "searchPlaceholder": "搜索工作流…",
++    "updated": "更新",
++    "validate": "校验图定义"
+   },
+   "c2": {
+     "clipboardCopied": "已复制到剪贴板",
+     "common": {
+       "justNow": "刚刚",
+       "minutesAgo": "{{n}} 分钟前",
+-      "hoursAgo": "{{n}} 小时前"
++      "hoursAgo": "{{n}} 小时前",
++      "cancel": "取消"
+     },
+     "fmt": {
+       "durationMs": "{{n}}ms",
+@@ -4674,7 +4943,11 @@
+       "open": "打开",
+       "download": "下载",
+       "downloadOk": "下载成功",
+-      "failed": "失败"
++      "failed": "失败",
++      "currentPath": "当前目录",
++      "filter": "过滤名称",
++      "go": "跳转",
++      "writeRequired": "当前账号没有下发任务的权限"
+     },
+     "listeners": {
+       "nameRequired": "请输入监听器名称",
+@@ -4738,7 +5011,15 @@
+         "https_beacon": "HTTPS Beacon",
+         "tcp_reverse": "TCP 反向",
+         "websocket": "WebSocket"
+-      }
++      },
++      "close": "关闭",
++      "implantTokenHint": "该 Token 仅在此处显示一次，请立即保存；后续可通过重新创建监听器获取。",
++      "implantTokenTitle": "植入体 Token",
++      "pageDesc": "创建并启停 C2 监听器，启停状态即时同步到后端",
++      "project": "所属项目",
++      "projectNone": "不绑定项目",
++      "save": "保存",
++      "statTotal": "监听器总数"
+     },
+     "sessions": {
+       "title": "会话管理",
+@@ -4843,7 +5124,14 @@
+       "confirmBatchDelete": "确定删除选中的 {{n}} 个会话？关联任务与文件记录将一并清除。",
+       "confirmDeleteFiltered": "确定删除当前筛选结果中的全部 {{n}} 个会话？",
+       "toastSelectFirst": "请先勾选要删除的会话",
+-      "toastBatchDeleted": "已删除 {{n}} 个会话"
++      "toastBatchDeleted": "已删除 {{n}} 个会话",
++      "autoRefresh": "自动刷新",
++      "commandPlaceholder": "输入命令后回车下发",
++      "infoMetadata": "原始元数据",
++      "listCount": "共 {{n}} 条",
++      "listener": "监听器",
++      "pageDesc": "查看上线会话，下发命令、浏览文件并管理任务历史",
++      "writeRequired": "当前账号没有下发任务的权限"
+     },
+     "tasks": {
+       "title": "任务管理",
+@@ -4919,7 +5207,25 @@
+       "filterSession": "会话 ID",
+       "filterSessionPlaceholder": "s_xxxxxxxx",
+       "applyFilters": "应用筛选",
+-      "resetFilters": "重置"
++      "resetFilters": "重置",
++      "cancelFilters": "取消",
++      "close": "关闭",
++      "createFailed": "下发任务失败",
++      "createHint": "任务入队后由植入体在下次心跳拉取；危险类型可能需要人机协同审批。",
++      "createSubmit": "下发",
++      "createTitle": "下发任务",
++      "downloadOk": "已开始下载",
++      "downloadResult": "结果文件",
++      "filterTitle": "筛选",
++      "labelExtraPayload": "附加参数（JSON，可选）",
++      "labelPath": "路径",
++      "labelTimeout": "超时（秒）",
++      "listTitle": "任务列表",
++      "pageDesc": "按状态、类型、会话与时间窗筛选任务，5 秒自动轮询最新状态",
++      "toastCreated": "任务已下发",
++      "toastWaited": "已获取最新任务状态",
++      "waitBtn": "等待完成",
++      "waitTimeout": "等待任务完成超时"
+     },
+     "payloads": {
+       "386": "386",
+@@ -4962,7 +5268,13 @@
+       "buildMetaOsArch": "系统：{{os}} | 架构：{{arch}}",
+       "buildSize": "大小：{{bytes}} bytes",
+       "clickToCopyTitle": "点击复制",
+-      "toastDownloadQueued": "下载任务已排队"
++      "toastDownloadQueued": "下载任务已排队",
++      "artifacts": "本次会话构建产物",
++      "fileName": "文件",
++      "invalidArtifact": "该产物不可下载",
++      "noArtifacts": "暂无构建产物",
++      "pageDesc": "生成单行反弹命令，或交叉编译完整 Beacon 二进制",
++      "size": "大小"
+     },
+     "events": {
+       "title": "事件审计",
+@@ -5011,7 +5323,11 @@
+       "colTask": "任务",
+       "colId": "事件 ID",
+       "detailTitle": "事件详情",
+-      "detailData": "附加数据"
++      "detailData": "附加数据",
++      "filterTitle": "筛选",
++      "listTitle": "事件列表",
++      "pageDesc": "监听器、会话、任务与 OPSEC 事件留痕，5 秒自动刷新",
++      "view": "查看"
+     },
+     "profiles": {
+       "title": "流量伪装",
+@@ -5041,7 +5357,24 @@
+       "toastCreated": "Profile 已创建",
+       "toastDeleted": "Profile 已删除",
+       "confirmDelete": "确定删除此 Profile？",
+-      "submitCreate": "创建"
++      "submitCreate": "创建",
++      "bodyTemplate": "响应体模板",
++      "close": "收起",
++      "createdAt": "创建时间",
++      "detailTitle": "Profile 详情",
++      "edit": "编辑",
++      "editTitle": "编辑 Profile",
++      "listTitle": "Profile 列表",
++      "pageDesc": "维护 HTTP/HTTPS Beacon 的 UA、URI 与响应头模板",
++      "requestHeadersJson": "自定义请求头 (JSON)",
++      "save": "保存",
++      "saveFailed": "Profile 保存失败",
++      "toastUpdated": "Profile 已更新",
++      "total": "Profile 总数",
++      "view": "查看",
++      "withHeaders": "自定义响应头",
++      "withJitter": "启用 Jitter",
++      "withUris": "自定义 URI"
+     }
+   },
+   "rbac": {
+@@ -5884,7 +6217,18 @@
+     "stepChanged": "此步骤在核对期间发生了新的执行，请重新查看最新回执后确认。",
+     "noMatchingSteps": "没有符合当前筛选条件的意图。",
+     "noBlockedIntents": "没有单条意图被标记为受阻；整条测评的原因见上方。",
+-    "viewBlocker": "查看受阻原因"
++    "viewBlocker": "查看受阻原因",
++    "assetScope": "资产范围",
++    "controlFailed": "操作失败",
++    "createdAt": "创建时间",
++    "deleteFailed": "删除失败",
++    "deleted": "已删除",
++    "listTitle": "测评列表",
++    "noFacts": "暂无事实记录。",
++    "noIntents": "暂无意图，开始测评后由规划器逐步生成探索方向。",
++    "noiseProfile": "任务速率/噪音档位",
++    "reportTitle": "测评报告",
++    "saveFailed": "创建失败"
+   },
+   "assessmentFindingLinks": {
+     "source": "来源深度测评",
+@@ -6092,5 +6436,8 @@
+     "retryInstallOrStart": "重试安装 / 启动",
+     "handoffToAgent": "已将安装任务交给 CSAI Agent，正在跳转对话工作台…",
+     "handoffTroubleshoot": "已将排错与修复任务交给 CSAI Agent，正在跳转对话工作台…"
++  },
++  "agents": {
++    "title": "智能体管理"
+   }
+ }
+--- a/web/frontend/src/pages/dashboard/index.jsx	2026-12-02 00:12:36.000000000 -0800
++++ b/web/frontend/src/pages/dashboard/index.jsx	2026-12-03 09:06:39.659809848 -0800
+@@ -78,8 +78,8 @@
+     return (
+         <Empty
+             className="dashboard-empty"
+-            title={loading ? '正在加载数据' : unavailable ? '数据暂不可用' : title}
+-            description={loading ? '正在读取最新记录，请稍候。' : unavailable ? '未能取得数据，请稍后刷新重试。' : description}
++            title={loading ? 'Loading data' : unavailable ? 'Data temporarily unavailable' : title}
++            description={loading ? 'Loading the latest records, please wait.' : unavailable ? 'Data could not be fetched; refresh in a moment to retry.' : description}
+         />
+     );
+ }
+@@ -91,14 +91,14 @@
+             className="dashboard-list dashboard-feed"
+             loading={loading}
+             dataSource={list || []}
+-            emptyContent={<DashboardEmpty loading={loading} unavailable={list === null} title="暂无漏洞记录" description="测评发现的漏洞会汇集到这里，便于跟进与复核。" />}
++            emptyContent={<DashboardEmpty loading={loading} unavailable={list === null} title="No vulnerability records" description="Vulnerabilities found by assessments collect here for follow-up and review." />}
+             renderItem={item => (
+                 <List.Item
+                     key={item.id}
+                     main={(
+                         <div className="dashboard-record">
+                             <Button theme="borderless" className="dashboard-record-link" onClick={() => onOpen(item.id)}>
+-                                {item.title || item.name || '未命名漏洞'}
++                                {item.title || item.name || 'Untitled vulnerability'}
+                             </Button>
+                             <Text type="tertiary" size="small" className="dashboard-meta">
+                                 {item.host || item.target || '—'} · {formatDateTime(item.created_at)}
+@@ -120,13 +120,13 @@
+             split={false}
+             loading={loading}
+             dataSource={facts || []}
+-            emptyContent={<DashboardEmpty loading={loading} unavailable={facts === null} title="暂无近期事实" description="项目沉淀的事实与证据将在这里展示。" />}
++            emptyContent={<DashboardEmpty loading={loading} unavailable={facts === null} title="No recent facts" description="Facts and evidence accumulated by projects are shown here." />}
+             renderItem={(fact, index) => (
+                 <List.Item
+                     key={fact.id || fact.key || fact.fact_key || index}
+                     main={(
+                         <div className="dashboard-record">
+-                            <Text strong className="dashboard-fact-title">{fact.title || fact.summary || fact.key || fact.fact_key || fact.subject || '事实'}</Text>
++                            <Text strong className="dashboard-fact-title">{fact.title || fact.summary || fact.key || fact.fact_key || fact.subject || 'Fact'}</Text>
+                             <Text type="tertiary" size="small" className="dashboard-meta">
+                                 {fact.project_name || fact.projectName || fact.value || '—'}
+                             </Text>
+@@ -136,7 +136,7 @@
+                         <Space spacing={8}>
+                             {fact.status && <Tag size="small">{fact.status}</Tag>}
+                             {fact.project_id && (
+-                                <Button theme="borderless" icon={<IconArrowRight />} aria-label="查看所属项目" onClick={() => onOpen(fact.project_id)} />
++                                <Button theme="borderless" icon={<IconArrowRight />} aria-label="View project" onClick={() => onOpen(fact.project_id)} />
+                             )}
+                         </Space>
+                     )}
+@@ -169,7 +169,7 @@
+                 id: 'tasks',
+                 label: t('dashboard.runningConversations', null, '运行中任务'),
+                 value: displayCount(runningAgents),
+-                detail: `运行中批量队列 ${displayCount(batchRunning)}`,
++                detail: `Batch queues running: ${displayCount(batchRunning)}`,
+                 icon: <IconCheckList />,
+                 onClick: () => navigate('/tasks')
+             },
+@@ -186,7 +186,7 @@
+                 id: 'calls',
+                 label: t('dashboard.toolCalls', null, '工具调用'),
+                 value: displayCount(summary?.totalCalls),
+-                detail: `涉及工具 ${displayCount(summary?.toolCount)}`,
++                detail: `Across ${displayCount(summary?.toolCount)} tools`,
+                 icon: <IconTerminal />,
+                 onClick: () => navigate('/mcp-monitor')
+             },
+@@ -194,7 +194,7 @@
+                 id: 'rate',
+                 label: t('dashboard.successRate', null, '执行成功率'),
+                 value: rate === null ? '—' : formatPercent(rate),
+-                detail: effective === null ? '执行结果暂不可用' : effective === 0 ? '尚无已完成调用' : `失败 ${displayCount(failedCalls)} 次`,
++                detail: effective === null ? 'Execution results unavailable' : effective === 0 ? 'No completed calls yet' : `${displayCount(failedCalls)} failed`,
+                 tone: rate !== null && rate < 0.8 ? 'warning' : undefined,
+                 icon: <IconCheckCircleStroked />,
+                 onClick: () => navigate('/mcp-monitor')
+@@ -204,38 +204,38 @@
+                 label: t('dashboard.tokenUsage', null, 'Token 用量（7 天）'),
+                 value: tokenCount >= 1_000_000 ? compactNumber.format(tokenCount) : displayCount(tokenCount),
+                 valueTitle: tokenCount >= 1_000_000 ? displayCount(tokenCount) : undefined,
+-                detail: `调用次数 ${displayCount(data?.tokenUsage?.summary?.modelCalls ?? data?.tokenUsage?.summary?.calls)}`,
++                detail: `${displayCount(data?.tokenUsage?.summary?.modelCalls ?? data?.tokenUsage?.summary?.calls)} calls`,
+                 icon: <IconBolt />,
+                 onClick: () => navigate('/settings?section=token-usage')
+             }
+-        ].map(metric => ({ ...metric, loading, detail: loading ? '正在刷新数据' : metric.detail }));
++        ].map(metric => ({ ...metric, loading, detail: loading ? 'Refreshing data…' : metric.detail }));
+     }, [data, loading, navigate, t]);
+ 
+     const alerts = useMemo(() => {
+         const list = [];
+         const critical = severityCount(data?.vulnStats, 'critical');
+-        if (critical > 0) list.push({ id: 'critical', text: `${displayCount(critical)} 条严重漏洞`, page: '/vulnerabilities' });
++        if (critical > 0) list.push({ id: 'critical', text: `${displayCount(critical)} critical vulnerabilities`, page: '/vulnerabilities' });
+         const pending = countList(data?.hitlPending, 'items', 'pending');
+-        if (pending > 0) list.push({ id: 'pending', text: `${displayCount(pending)} 项审批待处理`, page: '/hitl' });
++        if (pending > 0) list.push({ id: 'pending', text: `${displayCount(pending)} approvals pending`, page: '/hitl' });
+         const failed = asCount(data?.monitorStats?.summary?.failedCalls);
+-        if (failed > 0) list.push({ id: 'failed', text: `工具调用失败 ${displayCount(failed)} 次`, page: '/mcp-monitor' });
++        if (failed > 0) list.push({ id: 'failed', text: `${displayCount(failed)} failed tool calls`, page: '/mcp-monitor' });
+         const mcpTotal = asCount(data?.externalMcp?.total);
+         const mcpConnected = asCount(data?.externalMcp?.connected);
+         if (mcpTotal !== null && mcpConnected !== null && mcpTotal > mcpConnected) {
+-            list.push({ id: 'mcp', text: `${displayCount(mcpTotal - mcpConnected)} 个外部 MCP 未连接`, page: '/mcp-management' });
++            list.push({ id: 'mcp', text: `${displayCount(mcpTotal - mcpConnected)} external MCP servers disconnected`, page: '/mcp-management' });
+         }
+         return list;
+     }, [data]);
+ 
+     const capability = useMemo(() => [
+-        { id: 'tools', label: 'MCP 工具', value: data?.toolsConfig?.total, page: '/mcp-management' },
+-        { id: 'knowledge', label: '知识条目', value: data?.knowledgeStats?.total_items, page: '/knowledge-management' },
+-        { id: 'skills', label: '技能', value: data?.skillsStats?.total_skills, page: '/skills-management' },
+-        { id: 'roles', label: '角色', value: countList(data?.roles, 'roles'), page: '/roles-management' },
+-        { id: 'agents', label: '智能体', value: countList(data?.agents, 'agents'), page: '/agents-management' },
+-        { id: 'webshell', label: 'WebShell 连接', value: countList(data?.webshell, 'connections'), page: '/webshell' },
+-        { id: 'listeners', label: 'C2 监听器', value: countList(data?.c2Listeners, 'listeners'), page: '/c2-listeners' },
+-        { id: 'sessions', label: 'C2 会话', value: countList(data?.c2Sessions, 'sessions', 'items'), page: '/c2-sessions' }
++        { id: 'tools', label: 'MCP tools', value: data?.toolsConfig?.total, page: '/mcp-management' },
++        { id: 'knowledge', label: 'Knowledge entries', value: data?.knowledgeStats?.total_items, page: '/knowledge-management' },
++        { id: 'skills', label: 'Skills', value: data?.skillsStats?.total_skills, page: '/skills-management' },
++        { id: 'roles', label: 'Roles', value: countList(data?.roles, 'roles'), page: '/roles-management' },
++        { id: 'agents', label: 'Agents', value: countList(data?.agents, 'agents'), page: '/agents-management' },
++        { id: 'webshell', label: 'WebShell connections', value: countList(data?.webshell, 'connections'), page: '/webshell' },
++        { id: 'listeners', label: 'C2 listeners', value: countList(data?.c2Listeners, 'listeners'), page: '/c2-listeners' },
++        { id: 'sessions', label: 'C2 sessions', value: countList(data?.c2Sessions, 'sessions', 'items'), page: '/c2-sessions' }
+     ], [data]);
+ 
+     const lastUpdated = data?.loadedAt ? formatDateTime(data.loadedAt) : '—';
+@@ -245,10 +245,10 @@
+         <div className="dashboard-page" aria-busy={loading}>
+             <PageHeader
+                 title={t('dashboard.title', null, '仪表盘')}
+-                description={`最近刷新 ${lastUpdated} · 每 60 秒自动刷新`}
++                description={`Last updated ${lastUpdated} · auto-refresh every 60 s`}
+                 extra={<>
+                     <Button icon={<IconRefresh />} onClick={() => reload()} loading={loading}>{t('common.refresh', null, '刷新')}</Button>
+-                    <Button theme="solid" icon={<IconComment />} onClick={() => navigate('/chat')}>进入对话</Button>
++                    <Button theme="solid" icon={<IconComment />} onClick={() => navigate('/chat')}>Open chat</Button>
+                 </>}
+             />
+             <StatGrid metrics={metrics} columns={5} />
+@@ -260,10 +260,10 @@
+                     type="info"
+                     fullMode={false}
+                     closeIcon={null}
+-                    title={data.unavailableCount === data.sourceCount ? '数据暂不可用' : '部分数据不可用'}
++                    title={data.unavailableCount === data.sourceCount ? 'Data temporarily unavailable' : 'Some data unavailable'}
+                     description={data.unavailableCount === data.sourceCount
+-                        ? '本次未能取得仪表盘数据，请检查服务连接后刷新重试。'
+-                        : `${data.unavailableCount} 项数据源未能加载，相关数值以 — 显示。已返回的数据仍可查看，请稍后刷新重试。`}
++                        ? 'Dashboard data could not be fetched this time; check the service connection and refresh to retry.'
++                        : `${data.unavailableCount} data sources failed to load; affected values show as —. Returned data is still visible; refresh to retry.`}
+                 />
+             )}
+             {alerts.length > 0 && (
+@@ -274,7 +274,7 @@
+                     closeIcon={null}
+                     description={(
+                         <Space wrap spacing={8}>
+-                            <Text strong>需要关注</Text>
++                            <Text strong>Needs attention</Text>
+                             {alerts.map(item => (
+                                 <Button key={item.id} theme="borderless" type="warning" icon={<IconArrowRight />} iconPosition="right" onClick={() => navigate(item.page)}>
+                                     {item.text}
+@@ -296,7 +296,7 @@
+                     />
+                     <SectionCard
+                         title={t('dashboard.recentVulns', null, '最近漏洞')}
+-                        extra={<Button theme="borderless" size="small" icon={<IconArrowRight />} iconPosition="right" onClick={() => navigate('/vulnerabilities')}>查看全部</Button>}
++                        extra={<Button theme="borderless" size="small" icon={<IconArrowRight />} iconPosition="right" onClick={() => navigate('/vulnerabilities')}>View all</Button>}
+                     >
+                         <RecentVulnerabilities data={data?.vulnList} loading={loading} onOpen={id => navigate(`/vulnerabilities?id=${encodeURIComponent(id)}`)} />
+                     </SectionCard>
+@@ -304,13 +304,13 @@
+                 <div className="dashboard-column">
+                     <SectionCard
+                         title={t('dashboard.projects', null, '项目概览')}
+-                        extra={<Button theme="borderless" size="small" icon={<IconArrowRight />} iconPosition="right" onClick={() => navigate('/projects')}>全部项目</Button>}
++                        extra={<Button theme="borderless" size="small" icon={<IconArrowRight />} iconPosition="right" onClick={() => navigate('/projects')}>All projects</Button>}
+                     >
+                         <ProjectSummary summary={data?.projectSummary} loading={loading} onOpen={openProject} />
+                     </SectionCard>
+                     <SectionCard
+                         title={t('dashboard.toolsTop', null, '工具调用 Top')}
+-                        extra={<Button theme="borderless" size="small" onClick={() => navigate('/mcp-monitor')}>调用监控</Button>}
++                        extra={<Button theme="borderless" size="small" onClick={() => navigate('/mcp-monitor')}>Call monitoring</Button>}
+                     >
+                         <TopTools data={data?.monitorStats} loading={loading} />
+                     </SectionCard>
+@@ -345,7 +345,7 @@
+ function TopTools({ data, loading }) {
+     const tools = getList(data, 'topTools');
+     const items = tools?.slice(0, 8).map(tool => ({
+-        name: tool.name || tool.toolName || '未命名工具',
++        name: tool.name || tool.toolName || 'Unnamed tool',
+         count: asCount(tool.count ?? tool.calls ?? tool.totalCalls)
+     })) || [];
+     const max = Math.max(...items.map(tool => tool.count ?? 0), 1);
+@@ -354,17 +354,17 @@
+             className="dashboard-list"
+             loading={loading}
+             dataSource={items}
+-            emptyContent={<DashboardEmpty loading={loading} unavailable={tools === null} title="暂无工具调用" description="执行任务后，可在这里查看使用最多的工具。" />}
++            emptyContent={<DashboardEmpty loading={loading} unavailable={tools === null} title="No tool invocations yet" description="After running tasks, the most-used tools show up here." />}
+             renderItem={(tool, index) => (
+                 <List.Item key={`${tool.name}-${index}`} className="dashboard-tool-row">
+                     <Text type="tertiary" size="small" className="dashboard-tool-rank">{index + 1}</Text>
+                     <div className="dashboard-record">
+                         <div className="dashboard-tool-heading">
+                             <Text className="dashboard-tool-name" title={tool.name}>{tool.name}</Text>
+-                            <Text type="secondary" size="small" className="dashboard-count">{displayCount(tool.count)} 次</Text>
++                            <Text type="secondary" size="small" className="dashboard-count">{displayCount(tool.count)}</Text>
+                         </div>
+                         {tool.count !== null && (
+-                            <Progress percent={Math.round((tool.count / max) * 100)} showInfo={false} size="small" stroke="var(--semi-color-primary)" aria-label={`${tool.name}调用次数`} aria-valuetext={`${displayCount(tool.count)} 次`} />
++                            <Progress percent={Math.round((tool.count / max) * 100)} showInfo={false} size="small" stroke="var(--semi-color-primary)" aria-label={`${tool.name} calls`} aria-valuetext={`${displayCount(tool.count)} 次`} />
+                         )}
+                     </div>
+                 </List.Item>
+@@ -378,9 +378,9 @@
+     const facts = getList(summary, 'recent_facts', 'facts');
+     const totalsSource = summary?.totals || summary;
+     const totals = [
+-        ['活跃项目', totalsSource?.active_projects ?? totalsSource?.activeProjects],
+-        ['事实总数', totalsSource?.total_facts ?? totalsSource?.totalFacts],
+-        ['最近事实', facts?.length]
++        ['Active projects', totalsSource?.active_projects ?? totalsSource?.activeProjects],
++        ['Total facts', totalsSource?.total_facts ?? totalsSource?.totalFacts],
++        ['Recent facts', facts?.length]
+     ];
+     return (
+         <div>
+@@ -400,8 +400,8 @@
+                     <DashboardEmpty
+                         loading={loading}
+                         unavailable={!summary}
+-                        title={projects === null ? '在项目中继续工作' : '暂无项目'}
+-                        description={projects === null ? '当前摘要提供项目与事实统计，完整列表请查看全部项目。' : '创建项目后，在这里跟进项目进展。'}
++                        title={projects === null ? 'Keep working in your projects' : 'No projects yet'}
++                        description={projects === null ? 'This summary covers project and fact statistics; use All projects for the full list.' : 'Create a project to track its progress here.'}
+                     />
+                 )}
+                 renderItem={project => (
+@@ -409,7 +409,7 @@
+                         key={project.id}
+                         main={(
+                             <div className="dashboard-record">
+-                                <Button theme="borderless" className="dashboard-record-link" onClick={() => onOpen(project.id)}>{project.name || '未命名项目'}</Button>
++                                <Button theme="borderless" className="dashboard-record-link" onClick={() => onOpen(project.id)}>{project.name || 'Untitled project'}</Button>
+                                 <Text type="tertiary" size="small" className="dashboard-meta">
+                                     {project.status || '—'} · {formatDateTime(project.updated_at)}
+                                 </Text>
+--- a/web/frontend/src/pages/dashboard/vulnerability-overview.jsx	2026-12-02 00:12:36.000000000 -0800
++++ b/web/frontend/src/pages/dashboard/vulnerability-overview.jsx	2026-12-03 09:06:39.660485798 -0800
+@@ -8,20 +8,20 @@
+ import { useT } from '../../lib/i18n';
+ import { api } from '../../lib/http';
+ 
+-const SEVERITY_NAMES = ['严重', '高危', '中危', '低危', '信息'];
++const SEVERITY_NAMES = ['Critical', 'High', 'Medium', 'Low', 'Info'];
+ const RISK_LEVELS = [
+-    [0, 'safe', 'Safe', '安全'],
+-    [3, 'low', 'Low', '低'],
+-    [10, 'medium', 'Medium', '中'],
+-    [30, 'high', 'High', '高'],
+-    [Infinity, 'severe', 'Severe', '极高']
++    [0, 'safe', 'Safe', 'Safe'],
++    [3, 'low', 'Low', 'Low'],
++    [10, 'medium', 'Medium', 'Medium'],
++    [30, 'high', 'High', 'High'],
++    [Infinity, 'severe', 'Severe', 'Severe']
+ ];
+ const STATUSES = [
+-    ['open', 'Open', '待处理'],
+-    ['confirmed', 'Confirmed', '已确认'],
+-    ['fixed', 'Fixed', '已修复'],
+-    ['ignored', 'Ignored', '已忽略'],
+-    ['false_positive', 'FalsePositive', '误报']
++    ['open', 'Open', 'Open'],
++    ['confirmed', 'Confirmed', 'Confirmed'],
++    ['fixed', 'Fixed', 'Fixed'],
++    ['ignored', 'Ignored', 'Ignored'],
++    ['false_positive', 'FalsePositive', 'False positive']
+ ];
+ 
+ function capitalized(key) {
+--- a/web/frontend/src/lib/format.js	2026-12-02 00:12:36.000000000 -0800
++++ b/web/frontend/src/lib/format.js	2026-12-03 09:06:39.660856915 -0800
+@@ -11,11 +11,11 @@
+ };
+ 
+ export const SEVERITY_LABEL = {
+-    critical: '严重',
+-    high: '高危',
+-    medium: '中危',
+-    low: '低危',
+-    info: '信息'
++    critical: 'Critical',
++    high: 'High',
++    medium: 'Medium',
++    low: 'Low',
++    info: 'Info'
+ };
+ 
+ export const STATUS_COLOR = {
+--- a/web/frontend/src/lib/http.js	2026-12-02 00:12:36.000000000 -0800
++++ b/web/frontend/src/lib/http.js	2026-12-03 09:06:39.661231634 -0800
+@@ -90,12 +90,12 @@
+     try {
+         if (contentType.includes('application/json')) {
+             const payload = await response.json();
+-            return { message: payload.error || payload.message || `请求失败（HTTP ${response.status}）`, payload };
++            return { message: payload.error || payload.message || `Request failed (HTTP ${response.status})`, payload };
+         }
+         const text = await response.text();
+-        return { message: text?.slice(0, 300) || `请求失败（HTTP ${response.status}）`, payload: text };
++        return { message: text?.slice(0, 300) || `Request failed (HTTP ${response.status})`, payload: text };
+     } catch (error) {
+-        return { message: `请求失败（HTTP ${response.status}）`, payload: null };
++        return { message: `Request failed (HTTP ${response.status})`, payload: null };
+     }
+ }
+ 
+@@ -124,8 +124,8 @@
+     try {
+         response = await fetch(buildUrl(path, query), { method, headers: finalHeaders, body: payload, signal: controller.signal });
+     } catch (error) {
+-        if (error.name === 'AbortError') throw new ApiError('请求已取消', { path });
+-        throw new ApiError('网络连接失败，请检查服务状态', { path });
++        if (error.name === 'AbortError') throw new ApiError('Request cancelled', { path });
++        throw new ApiError('Network connection failed; check the service status', { path });
+     } finally {
+         if (timer) clearTimeout(timer);
+         if (signal) signal.removeEventListener('abort', abort);
+@@ -198,7 +198,7 @@
+                 const { message } = await readError(response);
+                 throw new ApiError(message, { status: response.status, path });
+             }
+-            if (!response.body) throw new ApiError('服务端未返回流式响应', { path });
++            if (!response.body) throw new ApiError('Server did not return a streaming response', { path });
+             const reader = response.body.getReader();
+             const decoder = new TextDecoder();
+             let buffer = '';
+@@ -234,7 +234,7 @@
+     return () => controller.abort();
+ }
+ 
+-export function errorMessage(error, fallback = '操作失败') {
++export function errorMessage(error, fallback = 'Action failed') {
+     if (!error) return fallback;
+     if (typeof error === 'string') return error;
+     return error.message || fallback;
+--- a/web/frontend/src/components/ui.jsx	2026-12-02 00:12:36.000000000 -0800
++++ b/web/frontend/src/components/ui.jsx	2026-12-03 09:06:39.661648625 -0800
+@@ -23,7 +23,7 @@
+     Toast.warning({ content, duration: 3 });
+ }
+ 
+-export function toastError(error, fallback = '操作失败') {
++export function toastError(error, fallback = 'Action failed') {
+     Toast.error({ content: errorMessage(error, fallback), duration: 4 });
+ }
+ 
+@@ -232,11 +232,11 @@
+     );
+ }
+ 
+-export function confirmAction({ title, content, okText, cancelText = '取消', danger = true, onOk }) {
++export function confirmAction({ title, content, okText, cancelText = 'Cancel', danger = true, onOk }) {
+     Modal.confirm({
+         title,
+         content,
+-        okText: okText || '确定',
++        okText: okText || 'OK',
+         cancelText,
+         okButtonProps: danger ? { type: 'danger' } : undefined,
+         onOk
+--- a/web/frontend/src/layout/AppLayout.jsx	2026-12-02 00:12:36.000000000 -0800
++++ b/web/frontend/src/layout/AppLayout.jsx	2026-12-03 09:06:39.662086329 -0800
+@@ -295,7 +295,7 @@
+     }, [location.pathname, page?.parent]);
+ 
+     useEffect(() => {
+-        document.title = `${page ? t(page.i18n, null, page.fallback) : '工作台'} · CyberStrikeAI`;
++        document.title = `${page ? t(page.i18n, null, page.fallback) : 'Workspace'} · CyberStrikeAI`;
+     }, [page, t]);
+ 
+     const onSelect = ({ itemKey }) => {
