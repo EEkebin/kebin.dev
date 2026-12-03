@@ -1,8 +1,8 @@
-# AI VM (10.0.10.100)
+# AI services on media (10.0.10.30)
 
-Ubuntu 26.04, 8 vCPU, no GPU and no NAS mount. Everything runs as the `user` account under systemd user units (linger enabled), no root services.
+Tinyauth, SearXNG, its MCP server, the Gemini gateway and PostgreSQL run under the media VM user manager with lingering enabled. PostgreSQL listens on port 5432. nginx connects to the HTTP backends through loopback. llama-swap serves the LAN on 10.0.10.30:8086 and authorized clients through ai.kebin.dev. Legacy clients configured for 10.0.10.100:8080 should use 10.0.10.30:8086. OpenCode web, Humanizer and SillyTavern are parked.
 
-This VM holds the AI apps. The GPUs, llama-swap and ComfyUI are on the media VM (`infra/media/llama-swap/`, `infra/media/comfyui/`), and the apps reach the model over the network. The agent (OpenCode runs shell commands) stays here on purpose: this VM has no mount of the files on the NAS.
+The table below records the former split-host configuration for reference.
 
 ## Services
 

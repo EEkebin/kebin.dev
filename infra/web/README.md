@@ -1,4 +1,4 @@
-# Web VM (10.0.10.20)
+# Web services on media (10.0.10.30)
 
 Ubuntu 26.04. nginx from the official nginx.org repo (stable line, HTTP/3 built in). Ports 80/443 TCP and 443 UDP are forwarded from the router to this host.
 
@@ -30,7 +30,7 @@ mkdir -p /etc/nginx/ssl/kebin.dev
   --reloadcmd "systemctl reload nginx"
 ```
 
-acme.sh installs its own cron entry and renews about 30 days before expiry. The Porkbun keys are stored by acme.sh in `/root/.acme.sh/account.conf` and nowhere in this repo.
+The deployed host uses kebin-cert.timer to run acme.sh daily. Use a single renewal scheduler. The Porkbun keys are stored by acme.sh in `/root/.acme.sh/account.conf` and nowhere in this repo.
 
 ## Secrets on the web VM (not in the repo)
 

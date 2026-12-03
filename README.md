@@ -14,20 +14,17 @@ docs/          architecture, port map, runbooks
 ## How it fits together
 
 ```
- internet ──443/80──▶ web VM 10.0.10.20 (nginx, HTTP/3, wildcard cert)
-                        │  *.kebin.dev ─▶ reverse proxy
-                        ▼
-                     media VM 10.0.10.30 (podman, Tesla P100)
-                        │  containers read/write
-                        ▼
-                     NAS 10.0.10.10  nfs:/srv/tank/storage ─▶ /mnt/storage
+ internet -> media 10.0.10.30 (nginx, HTTP/3, wildcard TLS)
+               |-- media apps, three V100s, model router and ComfyUI
+               |-- Tinyauth, search, Gemini gateway and PostgreSQL
+               +-- NAS 10.0.10.10:/srv/tank/storage mounted at /mnt/storage
 ```
 
 Requests flow Seerr → Radarr/Sonarr → Prowlarr indexers → qBittorrent → hardlink into `Media/Movies|TV` → Jellyfin rescans. See [docs/architecture.md](docs/architecture.md).
 
 ## Deploy the homepage
 
-On the web VM, once: `git clone https://github.com/eekebin/kebin.dev /srv/kebin.dev && /srv/kebin.dev/infra/web/deploy.sh --no-pull`.
+On media, once: `git clone https://github.com/eekebin/kebin.dev /srv/kebin.dev && /srv/kebin.dev/infra/web/deploy.sh --no-pull`.
 After that, every update is `sudo /srv/kebin.dev/infra/web/deploy.sh` (pulls, syncs `site/`, installs nginx configs, restarts the status service).
 
 ## Bring up the media stack
