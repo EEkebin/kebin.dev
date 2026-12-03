@@ -13,5 +13,4 @@ run() {  # name port api-version
 run sonarr 8989 v3
 sleep 120
 run radarr 7878 v3
-sleep 120
-run lidarr 8686 v1
+# lidarr is turned off (README "Turned-off services"); to restore: sleep 120; run lidarr 8686 v1

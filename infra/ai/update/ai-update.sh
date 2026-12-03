@@ -20,7 +20,11 @@ before=$("$OC" --version 2>/dev/null | head -1)
 "$OC" upgrade >/dev/null 2>&1 || echo "  upgrade command failed, kept $before"
 after=$("$OC" --version 2>/dev/null | head -1)
 if [ "$before" != "$after" ]; then
-  systemctl --user restart opencode-web.service && echo "  $before -> $after, web UI restarted"
+  if systemctl --user is-enabled --quiet opencode-web.service; then
+    systemctl --user restart opencode-web.service && echo "  $before -> $after, web UI restarted"
+  else
+    echo "  $before -> $after (web UI is turned off, not started)"
+  fi
 else
   echo "  $after, no change"
 fi

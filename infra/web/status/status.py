@@ -56,10 +56,10 @@ SERVICES = {
 }
 
 GROUPS = {
-    "arr":    ["sonarr", "radarr", "lidarr", "prowlarr", "bazarr", "qbittorrent", "tdarr", "shelfmark"],
-    "media":  ["stream", "seerr", "music", "files", "cloud", "books", "vr", "share"],
-    "ai":     ["code", "comfy", "search", "models", "humanize", "tavern", "artex"],
-    "system": ["pve", "auth", "downloads", "archive"],
+    "arr":    ["sonarr", "radarr", "prowlarr", "bazarr", "qbittorrent", "tdarr"],
+    "media":  ["stream", "seerr", "vr"],
+    "ai":     ["comfy", "search", "models", "artex"],
+    "system": ["auth"],
 }
 GROUPS["media-all"] = GROUPS["media"] + GROUPS["arr"]   # the home page card for Media counts the arr stack too
 

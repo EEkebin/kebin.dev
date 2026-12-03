@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Media · kebin</title>
-  <meta name="description" content="kebin.dev media: stream, requests, music, files, cloud, VR and the arr stack.">
+  <meta name="description" content="kebin.dev media: stream, requests, VR and the arr stack.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffd23f">
@@ -18,7 +18,7 @@
   <main class="wrap">
     <a class="back" href="/">← kebin.dev</a>
     <h1>Media</h1>
-    <p class="lead">Watch, listen, read, request, store. The arr stack that feeds it lives one level down.</p>
+    <p class="lead">Watch and request. The arr stack that feeds it lives one level down.</p>
 
     <section aria-label="Media apps">
       <div class="grid">
@@ -32,26 +32,6 @@
           <span class="name">Seerr</span>
           <span class="status" hx-get="/api/status?svc=seerr" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
         </a>
-        <a class="card" href="https://music.kebin.dev" target="_blank" rel="noopener">
-          <img class="logo" src="/images/apps/music.png" alt="" width="40" height="40">
-          <span class="name">Music</span>
-          <span class="status" hx-get="/api/status?svc=music" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
-        </a>
-        <a class="card" href="https://files.kebin.dev" target="_blank" rel="noopener">
-          <img class="logo" src="/images/apps/files.svg" alt="" width="40" height="40">
-          <span class="name">Files</span>
-          <span class="status" hx-get="/api/status?svc=files" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
-        </a>
-        <a class="card" href="https://cloud.kebin.dev" target="_blank" rel="noopener">
-          <img class="logo" src="/images/apps/cloud.png" alt="" width="40" height="40">
-          <span class="name">Cloud</span>
-          <span class="status" hx-get="/api/status?svc=cloud" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
-        </a>
-        <a class="card" href="https://books.kebin.dev" target="_blank" rel="noopener">
-          <img class="logo" src="/images/apps/audiobookshelf.svg" alt="" width="40" height="40">
-          <span class="name">Books</span>
-          <span class="status" hx-get="/api/status?svc=books" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
-        </a>
         <a class="card" href="https://vr.kebin.dev/admin/">
           <img class="logo" src="/images/apps/vr.svg" alt="" width="40" height="40">
           <span class="name">VR</span>
@@ -61,11 +41,6 @@
           <img class="logo" src="/images/apps/arr.svg" alt="" width="40" height="40">
           <span class="name">Arr stack</span>
           <span class="status" hx-get="/api/status?group=arr" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
-        </a>
-        <a class="card" href="https://share.kebin.dev" target="_blank" rel="noopener">
-          <img class="logo" src="/images/apps/share.svg" alt="" width="40" height="40">
-          <span class="name">Share</span>
-          <span class="status" hx-get="/api/status?svc=share" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
         </a>
       </div>
     </section>

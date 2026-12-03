@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>AI · kebin</title>
-  <meta name="description" content="kebin.dev AI: OpenCode, ComfyUI, SearXNG, the model router, the humanizer, SillyTavern, ARTEX and the CLI installer.">
+  <meta name="description" content="kebin.dev AI: ComfyUI, SearXNG, the model router, ARTEX and the CLI installer.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffd23f">
@@ -22,11 +22,6 @@
 
     <section aria-label="AI apps">
       <div class="grid">
-        <a class="card" href="https://code.kebin.dev" target="_blank" rel="noopener">
-          <img class="logo" src="/images/apps/code.svg" alt="" width="40" height="40">
-          <span class="name">Code</span>
-          <span class="status" hx-get="/api/status?svc=code" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
-        </a>
         <a class="card" href="https://comfy.kebin.dev" target="_blank" rel="noopener">
           <img class="logo" src="/images/apps/comfy.svg" alt="" width="40" height="40">
           <span class="name">ComfyUI</span>
@@ -41,16 +36,6 @@
           <img class="logo" src="/images/apps/models.svg" alt="" width="40" height="40">
           <span class="name">Models</span>
           <span class="status" hx-get="/api/status?svc=models" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
-        </a>
-        <a class="card" href="https://humanize.kebin.dev" target="_blank" rel="noopener">
-          <img class="logo" src="/images/apps/humanize.svg" alt="" width="40" height="40">
-          <span class="name">Humanize</span>
-          <span class="status" hx-get="/api/status?svc=humanize" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
-        </a>
-        <a class="card" href="https://tavern.kebin.dev" target="_blank" rel="noopener">
-          <img class="logo" src="/images/apps/tavern.svg" alt="" width="40" height="40">
-          <span class="name">Tavern</span>
-          <span class="status" hx-get="/api/status?svc=tavern" hx-trigger="load, every 60s" hx-swap="innerHTML"><span class="dot"></span>checking</span>
         </a>
         <a class="card" href="https://artex.kebin.dev" target="_blank" rel="noopener">
           <img class="logo" src="/images/apps/artex.svg" alt="" width="40" height="40">
@@ -67,7 +52,7 @@
 
     <section aria-labelledby="generation-models">
       <h2 id="generation-models">Generation models</h2>
-      <p><a href="https://code.kebin.dev">Qwen</a> &mdash; scripts, dialogue and shot lists.</p>
+      <p><a href="/cli/">Qwen</a> &mdash; scripts, dialogue and shot lists.</p>
       <p><a href="https://comfy.kebin.dev">SDXL Base 1.0</a> &mdash; still images and storyboard frames.</p>
       <p><a href="https://comfy.kebin.dev">LTX-Video 2B</a> &mdash; open <strong>Workflows &rarr; Local video</strong> for text-to-video, image animation and video restyling.</p>
       <p><a href="https://comfy.kebin.dev">LTX-2.3 (22B)</a> &mdash; open <strong>Workflows &rarr; NSFW</strong> for clips with native sound: text-to-video and image-to-video, NSFW or general subjects. Plus NSFW photo (SDXL) and hentai (Pony V6) image workflows.</p>

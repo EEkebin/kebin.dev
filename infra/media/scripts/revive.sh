@@ -8,7 +8,9 @@ set -uo pipefail
 cd /srv/media || exit 1
 CHECK=0; [ "${1:-}" = "--check" ] && CHECK=1
 dead=0
+OFF=" $(python3 -c 'import yaml;c=yaml.safe_load(open("compose.yml"))["services"];print(" ".join(s.get("container_name",n) for n,s in c.items() if "off" in s.get("profiles",[])))') "
 for c in $(podman ps -a --format '{{.Names}}'); do
+  [[ "$OFF" == *" $c "* ]] && continue   # turned off on purpose
   st=$(podman inspect --format '{{.State.Status}}' "$c" 2>/dev/null)
   pid=$(podman inspect --format '{{.State.ConmonPid}}' "$c" 2>/dev/null)
   if [ "$st" != running ] || [ -z "$pid" ] || [ "$pid" = 0 ] || ! kill -0 "$pid" 2>/dev/null; then

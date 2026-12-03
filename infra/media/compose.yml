@@ -85,6 +85,7 @@ services:
   lidarr:
     image: lscr.io/linuxserver/lidarr:latest
     container_name: lidarr
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     environment: *env
     volumes:
       - /srv/media/config/lidarr:/config
@@ -184,6 +185,7 @@ services:
   audiobookshelf:
     image: ghcr.io/advplyr/audiobookshelf:latest
     container_name: audiobookshelf
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     user: "1000:1000"
     environment:
       TZ: America/Los_Angeles
@@ -200,6 +202,7 @@ services:
   shelfmark:
     image: ghcr.io/calibrain/shelfmark:latest
     container_name: shelfmark
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     environment:
       PUID: "1000"
       PGID: "1000"
@@ -217,6 +220,7 @@ services:
   aria2:
     image: docker.io/p3terx/aria2-pro:latest
     container_name: aria2
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     environment:
       PUID: "1000"
       PGID: "1000"
@@ -238,6 +242,7 @@ services:
   ariang:
     image: docker.io/p3terx/ariang:latest
     container_name: ariang
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     ports:
       - "6880:6880"
     restart: always
@@ -246,6 +251,7 @@ services:
   navidrome:
     image: docker.io/deluan/navidrome:latest
     container_name: navidrome
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     user: "1000:1000"
     environment:
       ND_MUSICFOLDER: /music
@@ -264,6 +270,7 @@ services:
   filebrowser:
     image: docker.io/gtstef/filebrowser:beta
     container_name: filebrowser
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     environment:
       TZ: America/Los_Angeles
     sysctls:
@@ -278,6 +285,7 @@ services:
   nextcloud-db:
     image: docker.io/library/postgres:17-alpine
     container_name: nextcloud-db
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     environment:
       POSTGRES_DB: nextcloud
       POSTGRES_USER: nextcloud
@@ -289,11 +297,13 @@ services:
   nextcloud-redis:
     image: docker.io/library/redis:7-alpine
     container_name: nextcloud-redis
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     restart: always
 
   nextcloud:
     image: docker.io/library/nextcloud:35-apache  # major pinned on purpose: Nextcloud cannot skip majors, bump by hand
     container_name: nextcloud
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     depends_on:
       - nextcloud-db
       - nextcloud-redis
@@ -322,6 +332,7 @@ services:
   nextcloud-cron:
     image: docker.io/library/nextcloud:35-apache  # major pinned on purpose: Nextcloud cannot skip majors, bump by hand
     container_name: nextcloud-cron
+    profiles: ["off"]   # turned off; see "Turned-off services" in README.md
     entrypoint: /cron.sh
     depends_on:
       - nextcloud

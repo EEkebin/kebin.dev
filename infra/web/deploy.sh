@@ -18,6 +18,8 @@ chown -R nginx:nginx "$WEBROOT"
 # nginx: snippets + every server block in the repo
 install -m 644 "$REPO"/infra/web/nginx/snippets/*.conf /etc/nginx/snippets/
 install -m 644 "$REPO"/infra/web/nginx/conf.d/*.conf   /etc/nginx/conf.d/
+# sites parked in nginx/disabled/ are turned off: make sure no live copy is left behind
+for f in "$REPO"/infra/web/nginx/disabled/*.conf; do [ -e "$f" ] && rm -f "/etc/nginx/conf.d/$(basename "$f")"; done
 nginx -t
 systemctl reload nginx
 
@@ -28,9 +30,8 @@ systemctl enable --now kebin-status.service >/dev/null
 systemctl restart kebin-status.service
 
 # share.kebin.dev service
-install -m 644 "$REPO/infra/web/share/kebin-share.service" /etc/systemd/system/kebin-share.service
-systemctl daemon-reload
-systemctl enable --now kebin-share.service >/dev/null
-systemctl restart kebin-share.service
+# share.kebin.dev is turned off (README "Turned-off services"): keep it stopped and disabled.
+# To turn it back on, restore the four lines from git history (install, daemon-reload, enable --now, restart).
+systemctl disable --now kebin-share.service >/dev/null 2>&1 || true
 
 echo "deployed $(git rev-parse --short HEAD)"

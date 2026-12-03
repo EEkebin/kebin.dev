@@ -54,6 +54,8 @@ done < <(python3 -c '
 import yaml
 c = yaml.safe_load(open("compose.yml"))
 for name, svc in c["services"].items():
+    if "off" in svc.get("profiles", []):
+        continue  # turned off on purpose, see README "Turned-off services"
     print(name, svc["image"])
 ')
 
