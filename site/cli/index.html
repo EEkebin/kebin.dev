@@ -140,7 +140,7 @@ claude-local</code></pre>
       </div>
       <div class="step">
         <h3>How it works</h3>
-        <p><code>claude-local</code> starts Claude Code with <code>ANTHROPIC_BASE_URL=https://ai.kebin.dev</code>, the key as <code>ANTHROPIC_AUTH_TOKEN</code> and the model set to <strong>qwen3.8-27b</strong>. It keeps its own settings and history in <code>~/.claude-local</code>, so it never touches your normal Claude Code login or chats.</p>
+        <p><code>claude-local</code> starts Claude Code with <code>ANTHROPIC_BASE_URL=https://ai.kebin.dev</code>, the key as <code>ANTHROPIC_AUTH_TOKEN</code> and the model set to <strong>qwen4-35b-a3b</strong>. It keeps its own settings and history in <code>~/.claude-local</code>, so it never touches your normal Claude Code login or chats.</p>
       </div>
     </div>
 
@@ -184,7 +184,7 @@ codex-local</code></pre>
       </div>
       <div class="step">
         <h3>How it works</h3>
-        <p><code>codex-local</code> starts Codex with its own <code>CODEX_HOME</code> (<code>~/.codex-local</code>), whose config adds a provider named <strong>aibox</strong> (<code>https://ai.kebin.dev/v1</code>, Responses API) and selects <strong>qwen3.8-27b</strong>. No web search in Codex: it doesn't pass search tools to models it doesn't know. Use OpenCode or Claude Code when you need search.</p>
+        <p><code>codex-local</code> starts Codex with its own <code>CODEX_HOME</code> (<code>~/.codex-local</code>), whose config adds a provider named <strong>aibox</strong> (<code>https://ai.kebin.dev/v1</code>, Responses API) and selects <strong>qwen4-35b-a3b</strong>. No web search in Codex: it doesn't pass search tools to models it doesn't know. Use OpenCode or Claude Code when you need search.</p>
       </div>
     </div>
     <!-- ===================== Antigravity (agy) ===================== -->
@@ -227,7 +227,7 @@ agy-local</code></pre>
       </div>
       <div class="step">
         <h3>How it works</h3>
-        <p><code>agy-local</code> starts agy with its own settings folder (<code>~/.agy-local</code>) set to Google's "Gemini API key" mode, pointed at <code>https://ai.kebin.dev</code>. There a small translator turns agy's Gemini-format requests into requests for <strong>qwen3.8-27b</strong> and back, tool calls included. agy only accepts its own model names, so it shows a Gemini name, but every answer comes from Qwen. Web search goes through search.kebin.dev (agy's built-in search needs a Google login and comes back empty here).</p>
+        <p><code>agy-local</code> starts agy with its own settings folder (<code>~/.agy-local</code>) set to Google's "Gemini API key" mode, pointed at <code>https://ai.kebin.dev</code>. There a small translator turns agy's Gemini-format requests into requests for <strong>qwen4-35b-a3b</strong> and back, tool calls included. agy only accepts its own model names, so it shows a Gemini name, but every answer comes from Qwen. Web search goes through search.kebin.dev (agy's built-in search needs a Google login and comes back empty here).</p>
       </div>
     </div>
   </main>

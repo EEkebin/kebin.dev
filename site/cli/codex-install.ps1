@@ -39,7 +39,7 @@ New-Item -ItemType Directory -Force -Path $EnvDir, $HomeDir, $Bin | Out-Null
 $Toml = Join-Path $HomeDir "config.toml"
 $Config = @"
 # kebin.dev: written by codex-install.ps1
-model = "qwen3.8-27b"
+model = "qwen4-35b-a3b"
 model_provider = "aibox"
 model_context_window = 262144
 
@@ -66,5 +66,5 @@ codex %*
 Add-ToUserPath $Bin
 Write-Host ""
 Say "done. open a project folder and run:  codex-local"
-Write-Host "Uses qwen3.8-27b on ai.kebin.dev. No web search here (Codex doesn't hand search tools to local models). Your normal 'codex' still uses OpenAI. Open a new terminal if 'codex-local' isn't found yet."
+Write-Host "Uses qwen4-35b-a3b on ai.kebin.dev. No web search here (Codex doesn't hand search tools to local models). Your normal 'codex' still uses OpenAI. Open a new terminal if 'codex-local' isn't found yet."
 }

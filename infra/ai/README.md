@@ -29,13 +29,13 @@ Models live on the NAS: `/mnt/storage/AI/models/<model>/`, through the media VM'
 
 | Model | Folder | Where it runs |
 |---|---|---|
-| `qwen3.8-27b` (the main model, aliases `capstone-qwen`, `qwen`) | `qwen3.8-27b/` (Q8_0, plus the old UD-Q3_K_XL / IQ3_XXS quants and an MTP draft) | all three cards, split 5.6/6.4/5 (about 14.9/15.5/13.1 GB, leaving about 3 GB on CUDA2 for transcodes), 262K with a q8_0 KV cache, vision |
-| `qwen3.8-27b-abliterated` (alias `qwen-abliterated`) | `qwen3.8-27b-abliterated/` (huihui-ai Q8_0; uses the vision projector and chat template from `qwen3.8-27b/`) | same split, context and speed as the 27B (24 tok/s); answers what the stock model refuses |
+| `qwen4-35b-a3b` (default, aliases `capstone-qwen`, `qwen`) | `qwen4-35b-a3b/` (ggml-org Q4_K_M and Q8 vision projector) | 32K context across the three V100s. The PLE tables are loaded on demand from the NAS. |
+| `qwen3.8-27b-abliterated` (alias `qwen-abliterated`) | `qwen3.8-27b-abliterated/` (Huihui Q8_0, its own local vision projector and chat template) | Three V100s, 262K context with an 8-bit KV cache. |
 | `inkling-2-mini` (alias `inkling`) | `inkling-2-mini/` (IQ4_NL in use, plus the Q8_0 and the Q8_0 vision projector) | placed by llama.cpp's `-fit` (about 14.2/15.0/10.8 GB), 128K, vision; about 17 tok/s against the 27B's 24. See the comment in `config.yaml` for why it is the IQ4_NL |
 | `humanizer` | `humanizer/` (Q8_0 + `prompt_format.json`) | all three cards, 8K, completion only |
 | `dark-craving` | `dark-craving/` (Q8_0) | all three cards, 64K, for SillyTavern; unloads after 30 idle minutes |
 
-One model is loaded at a time: asking for a different one unloads the current one first (about 70 s for the 27B, less for the humanizer). The 27B is preloaded when llama-swap starts and unloads after 15 idle minutes, so ComfyUI gets CUDA0 back; the humanizer unloads after 5 idle minutes. Either comes back on the next request for it.
+One model is loaded at a time: asking for a different one unloads the current one first (about 70 s for the 27B, less for the humanizer). The Qwen4 model is preloaded when llama-swap starts and unloads after 15 idle minutes, so ComfyUI gets CUDA0 back; the humanizer unloads after 5 idle minutes. Either comes back on the next request for it.
 
 Add a model: drop the GGUF (and its `mmproj` if it has vision) in its folder on the share, add an entry, `systemctl --user restart llama-swap`, add the same name to `opencode/opencode.json` so it shows in OpenCode's picker.
 
@@ -46,7 +46,7 @@ Add a model: drop the GGUF (and its `mmproj` if it has vision) in its folder on 
 1. builds the newest llama.cpp build tag (`bNNNNN`, the per-commit builds; the semver releases lag behind) for sm_70 inside `localhost/llama-builder:cuda12.9` (`Containerfile.build`: CUDA 12.9 devel image), so the VM itself needs no toolkit. The CUDA runtime libraries (`libcudart`, `libcublas`, `libcublasLt`) and `libgomp` are copied next to the binaries;
 2. downloads the newest llama-swap release;
 3. points the symlinks `/srv/media/llama/bin -> releases/<tag>` and `/srv/media/llama/llama-swap -> swap-releases/<ver>/llama-swap` at them and restarts `media-llama-swap`;
-4. asks `qwen3.8-27b` for a short answer. If it does not answer, the symlinks go back to the previous versions and the service is restarted again.
+4. asks `qwen4-35b-a3b` for a short answer. If it does not answer, the symlinks go back to the previous versions and the service is restarted again.
 
 The last three builds of each stay in `releases/` and `swap-releases/` for a manual rollback (`ln -sfn` the symlink back, restart). `/srv/media/llama/CURRENT` records what is live; the log is `/var/log/media-llama-update.log`. Run it by hand with `sudo /srv/media/llama/update-llama.sh` (`--force` rebuilds the same tag). A build takes about 20 minutes on the VM's 8 cores. The update restarts llama-swap, so whatever model was loaded is unloaded.
 
@@ -73,8 +73,8 @@ The page has a tab per tool, each with install and uninstall scripts for Linux/m
 | Tool | Scripts | What it sets up |
 |---|---|---|
 | OpenCode | `install`, `uninstall` | `aibox` provider and `searxng` MCP in `~/.config/opencode/opencode.json` |
-| Claude Code | `claude-install`, `claude-uninstall` | a `claude-local` command: `ANTHROPIC_BASE_URL=https://ai.kebin.dev`, the key as `ANTHROPIC_AUTH_TOKEN`, model `qwen3.8-27b`, its own `CLAUDE_CONFIG_DIR` (`~/.claude-local`) with the `searxng` MCP |
-| Codex | `codex-install`, `codex-uninstall` | a `codex-local` command: its own `CODEX_HOME` (`~/.codex-local`) with an `aibox` provider (Responses API) and model `qwen3.8-27b`; on Windows also `[windows] sandbox = "elevated"` |
+| Claude Code | `claude-install`, `claude-uninstall` | a `claude-local` command: `ANTHROPIC_BASE_URL=https://ai.kebin.dev`, the key as `ANTHROPIC_AUTH_TOKEN`, model `qwen4-35b-a3b`, its own `CLAUDE_CONFIG_DIR` (`~/.claude-local`) with the `searxng` MCP |
+| Codex | `codex-install`, `codex-uninstall` | a `codex-local` command: its own `CODEX_HOME` (`~/.codex-local`) with an `aibox` provider (Responses API) and model `qwen4-35b-a3b`; on Windows also `[windows] sandbox = "elevated"` |
 
 The key lives in `~/.config/kebin/aibox.env`, shared by `claude-local` and `codex-local`. Neither touches the user's normal `claude`/`codex` login or history, and the scripts never install or remove the CLIs themselves: install stops with a pointer if the CLI is missing, and uninstall only deletes the profile. Codex has no web search here: with an unknown model it keeps MCP tools away from the model, and a custom `model_catalog_json` made things worse.
 

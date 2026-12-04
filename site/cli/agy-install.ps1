@@ -46,7 +46,7 @@ $GeminiDir = "--gemini_dir=$HomeDir"
 $ErrorActionPreference = "Continue"
 agy $GeminiDir mcp add --header "Authorization: Bearer $Key" searxng "$Search/mcp" *> $null
 if ($LASTEXITCODE -eq 0) { Write-Host "web search (searxng) added" } else { Write-Host "warning: couldn't add the web search tool; agy-local still works without it" }
-# agy refuses model names it doesn't know, so use one of its own; the server answers it with qwen3.8-27b either way
+# agy refuses model names it doesn't know, so use one of its own; the server answers it with qwen4-35b-a3b either way
 $env:GOOGLE_GEMINI_BASE_URL = $Base; $env:GEMINI_API_KEY = $Key
 $Model = (agy $GeminiDir models 2>$null | Where-Object { $_ -match '^\S+\s' } | Select-Object -First 1)
 Remove-Item Env:GOOGLE_GEMINI_BASE_URL, Env:GEMINI_API_KEY
@@ -66,5 +66,5 @@ agy "--gemini_dir=%USERPROFILE%\.agy-local" --model $Model %*
 Add-ToUserPath $Bin
 Write-Host ""
 Say "done. open a project folder and run:  agy-local"
-Write-Host "Uses qwen3.8-27b on ai.kebin.dev with web search (agy shows it as '$Model'). Your normal 'agy' still uses Google. Open a new terminal if 'agy-local' isn't found yet."
+Write-Host "Uses qwen4-35b-a3b on ai.kebin.dev with web search (agy shows it as '$Model'). Your normal 'agy' still uses Google. Open a new terminal if 'agy-local' isn't found yet."
 }

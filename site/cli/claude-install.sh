@@ -7,7 +7,7 @@
 set -euo pipefail
 API="https://ai.kebin.dev/v1"
 SEARCH="https://search.kebin.dev"
-MODEL="qwen3.8-27b"
+MODEL="qwen4-35b-a3b"
 ENV_DIR="$HOME/.config/kebin"
 ENV_FILE="$ENV_DIR/aibox.env"
 HOME_DIR="$HOME/.claude-local"
@@ -48,10 +48,10 @@ unset ANTHROPIC_API_KEY CLAUDE_CODE_USE_BEDROCK CLAUDE_CODE_USE_VERTEX CLAUDE_CO
 export ANTHROPIC_BASE_URL="https://ai.kebin.dev"
 export ANTHROPIC_AUTH_TOKEN="$AIBOX_KEY"
 export CLAUDE_CONFIG_DIR="$HOME/.claude-local"
-export ANTHROPIC_MODEL="qwen3.8-27b"
-export ANTHROPIC_DEFAULT_OPUS_MODEL="qwen3.8-27b"
-export ANTHROPIC_DEFAULT_SONNET_MODEL="qwen3.8-27b"
-export ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen3.8-27b"
+export ANTHROPIC_MODEL="qwen4-35b-a3b"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="qwen4-35b-a3b"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="qwen4-35b-a3b"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="qwen4-35b-a3b"
 export CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144
 export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 # load MCP tools up front: on-demand tool search sends tool_reference blocks the Qwen chat template rejects (HTTP 500)

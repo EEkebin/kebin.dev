@@ -15,7 +15,7 @@ REL=$BASE/releases            # one folder per llama.cpp build: releases/b12723/
 SWAPREL=$BASE/swap-releases   # one folder per llama-swap release: swap-releases/v275/llama-swap
 IMAGE=localhost/llama-builder:cuda12.9
 SERVICE=media-llama-swap.service
-TEST_MODEL=qwen3.8-27b        # must load and answer after an update, or the update is rolled back
+TEST_MODEL=qwen4-35b-a3b        # must load and answer after an update, or the update is rolled back
 KEEP=3                        # old builds kept for manual rollback
 OWNER=user
 FORCE=0; [ "${1:-}" = "--force" ] && FORCE=1
@@ -41,7 +41,10 @@ fi
 OLD_BIN=$(readlink -f "$BASE/bin"); OLD_SWAP=$(readlink -f "$BASE/llama-swap")
 
 # ---- llama.cpp -------------------------------------------------------------------------------------------
-TAG=$(gh_json "ggml-org/llama.cpp/releases?per_page=1" | python3 -c 'import json,sys; print(json.load(sys.stdin)[0]["tag_name"])')
+TAG=$(gh_json "ggml-org/llama.cpp/releases?per_page=40" | python3 -c '
+import json, re, sys
+tags = [item["tag_name"] for item in json.load(sys.stdin)]
+print(max((tag for tag in tags if re.fullmatch(r"b[0-9]+", tag)), key=lambda tag: int(tag[1:])))')
 NEW_BIN=$REL/$TAG
 if [ -x "$NEW_BIN/llama-server" ] && [ $FORCE = 0 ]; then
   log "llama.cpp $TAG already built"

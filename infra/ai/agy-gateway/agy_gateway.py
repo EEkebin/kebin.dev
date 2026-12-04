@@ -12,14 +12,14 @@ unless the name is itself a llama-swap model id. nginx checks the API key (x-goo
 anything reaches this port; the upstream is on the LAN and needs no key.
 Stdlib only. Config through the environment:
   AGY_UPSTREAM  default http://10.0.10.30:8086/v1/chat/completions
-  AGY_MODEL     default qwen3.8-27b
+  AGY_MODEL     default qwen4-35b-a3b
   AGY_LISTEN    default 0.0.0.0:8097
   AGY_UPSTREAM_KEY  optional bearer key for the upstream (only needed when testing against https://ai.kebin.dev)
 """
 import http.server, json, os, re, sys, time, uuid, urllib.request, urllib.error
 
 UPSTREAM = os.environ.get("AGY_UPSTREAM", "http://10.0.10.30:8086/v1/chat/completions")
-MODEL = os.environ.get("AGY_MODEL", "qwen3.8-27b")
+MODEL = os.environ.get("AGY_MODEL", "qwen4-35b-a3b")
 HOST, PORT = os.environ.get("AGY_LISTEN", "0.0.0.0:8097").rsplit(":", 1)
 UP_HEADERS = {"Content-Type": "application/json"}
 if os.environ.get("AGY_UPSTREAM_KEY"):

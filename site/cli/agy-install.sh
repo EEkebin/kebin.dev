@@ -6,7 +6,7 @@
 #   AIBOX_KEY=... curl -fsSL https://kebin.dev/cli/agy-install.sh | bash   (non-interactive)
 #
 # How: agy can use a custom Gemini-API endpoint (modelProvider "gemini" + GOOGLE_GEMINI_BASE_URL). ai.kebin.dev/v1beta/
-# is a small translator in front of the model server, and it answers every model name with qwen3.8-27b, because agy only
+# is a small translator in front of the model server, and it answers every model name with qwen4-35b-a3b, because agy only
 # accepts its own built-in model names. Web search comes from search.kebin.dev over MCP (agy's own search needs a Google login).
 set -euo pipefail
 API="https://ai.kebin.dev/v1"
@@ -42,7 +42,7 @@ if agy --gemini_dir="$HOME_DIR" mcp add --header "Authorization: Bearer $KEY" se
 else
   echo "warning: couldn't add the web search tool; agy-local still works without it"
 fi
-# agy refuses model names it doesn't know, so use one of its own; the server answers it with qwen3.8-27b either way
+# agy refuses model names it doesn't know, so use one of its own; the server answers it with qwen4-35b-a3b either way
 MODEL=$(GOOGLE_GEMINI_BASE_URL="$BASE" GEMINI_API_KEY="$KEY" agy --gemini_dir="$HOME_DIR" models 2>/dev/null | awk 'NF {print $1; exit}' || true)
 MODEL=${MODEL:-gemini-3.8-flash-high}
 cat > "$BIN_DIR/agy-local" <<SH
@@ -60,5 +60,5 @@ SH
 chmod 755 "$BIN_DIR/agy-local"
 echo
 say "done. open a project folder and run:  agy-local"
-echo "Uses qwen3.8-27b on ai.kebin.dev with web search (agy shows it as '$MODEL'). Your normal 'agy' still uses Google. Re-run this script any time to update."
+echo "Uses qwen4-35b-a3b on ai.kebin.dev with web search (agy shows it as '$MODEL'). Your normal 'agy' still uses Google. Re-run this script any time to update."
 case ":$PATH:" in *":$BIN_DIR:"*) ;; *) echo "note: add $BIN_DIR to your PATH (or open a new terminal) so 'agy-local' is found." ;; esac

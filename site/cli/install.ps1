@@ -64,13 +64,13 @@ New-Item -ItemType Directory -Force -Path $CfgDir | Out-Null
 if (Test-Path $Cfg) { Copy-Item $Cfg "$Cfg.bak.$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" }
 $json = @{
     '$schema' = "https://opencode.ai/config.json"
-    model = "aibox/qwen3.8-27b"
+    model = "aibox/qwen4-35b-a3b"
     provider = @{ aibox = @{
         npm = "@ai-sdk/openai-compatible"
         name = "kebin.dev (ai.kebin.dev)"
         options = @{ baseURL = $Api; apiKey = $Key }
         models = @{
-            'qwen3.8-27b' = @{ name = "Qwen3.8 27B (vision, 262K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 262144; output = 32768 } }
+            'qwen4-35b-a3b' = @{ name = "Qwen4 35B A3B (vision, 32K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 32768; output = 8192 } }
             'qwen3.8-27b-abliterated' = @{ name = "Qwen3.8 27B abliterated (vision, 262K, uncensored)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 262144; output = 32768 } }
             'inkling-2-mini' = @{ name = "Inkling 2 Mini (vision, 128K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 131072; output = 32768 } }
         }

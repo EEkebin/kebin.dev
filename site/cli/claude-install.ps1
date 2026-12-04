@@ -60,10 +60,10 @@ set "CLAUDE_CODE_USE_FOUNDRY="
 set "ANTHROPIC_BASE_URL=https://ai.kebin.dev"
 set "ANTHROPIC_AUTH_TOKEN=%AIBOX_KEY%"
 set "CLAUDE_CONFIG_DIR=%USERPROFILE%\.claude-local"
-set "ANTHROPIC_MODEL=qwen3.8-27b"
-set "ANTHROPIC_DEFAULT_OPUS_MODEL=qwen3.8-27b"
-set "ANTHROPIC_DEFAULT_SONNET_MODEL=qwen3.8-27b"
-set "ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.8-27b"
+set "ANTHROPIC_MODEL=qwen4-35b-a3b"
+set "ANTHROPIC_DEFAULT_OPUS_MODEL=qwen4-35b-a3b"
+set "ANTHROPIC_DEFAULT_SONNET_MODEL=qwen4-35b-a3b"
+set "ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen4-35b-a3b"
 set "CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144"
 set "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1"
 rem load MCP tools up front: on-demand tool search sends tool_reference blocks the Qwen chat template rejects (HTTP 500)
@@ -74,5 +74,5 @@ claude %*
 Add-ToUserPath $Bin
 Write-Host ""
 Say "done. open a project folder and run:  claude-local"
-Write-Host "Uses qwen3.8-27b on ai.kebin.dev with web search. Your normal 'claude' still uses Anthropic. Open a new terminal if 'claude-local' isn't found yet."
+Write-Host "Uses qwen4-35b-a3b on ai.kebin.dev with web search. Your normal 'claude' still uses Anthropic. Open a new terminal if 'claude-local' isn't found yet."
 }

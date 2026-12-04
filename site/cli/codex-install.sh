@@ -6,7 +6,7 @@
 #   AIBOX_KEY=... curl -fsSL https://kebin.dev/cli/codex-install.sh | bash   (non-interactive)
 set -euo pipefail
 API="https://ai.kebin.dev/v1"
-MODEL="qwen3.8-27b"
+MODEL="qwen4-35b-a3b"
 ENV_DIR="$HOME/.config/kebin"
 ENV_FILE="$ENV_DIR/aibox.env"
 HOME_DIR="$HOME/.codex-local"
