@@ -28,7 +28,7 @@ models:
       --host 127.0.0.1 --port ${PORT} --jinja -np 1 -t 6 -tb 6
       -m ${models}/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
       --mmproj ${models}/qwen4-35b-a3b/mmproj-Qwen4-35B-A3B-Q8_0.gguf
-      -c 32768 -b 512 -ub 128 -fa auto --lazy-mode auto
+      -c 262144 -n 32768 -b 512 -ub 128 -fa auto --lazy-mode auto
     aliases: ["capstone-qwen", "qwen"]
     ttl: 900
   # text rewriter (Gemma 4 12B fine-tune), plain completion model: the prompt is built by the humanizer page

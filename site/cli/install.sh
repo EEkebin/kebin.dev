@@ -53,10 +53,10 @@ cat > "$CFG" <<JSON
       "options": { "baseURL": "$API", "apiKey": "$KEY" },
       "models": {
         "qwen4-35b-a3b": {
-          "name": "Qwen4 35B A3B (vision, 32K)",
+          "name": "Qwen4 35B A3B (vision, 256K)",
           "attachment": true,
           "modalities": { "input": ["text", "image"], "output": ["text"] },
-          "limit": { "context": 32768, "output": 8192 }
+          "limit": { "context": 262144, "output": 32768 }
         },
         "qwen3.8-27b-abliterated": {
           "name": "Qwen3.8 27B abliterated (vision, 262K, uncensored)",

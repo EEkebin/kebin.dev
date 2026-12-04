@@ -29,7 +29,7 @@ Models live on the NAS: `/mnt/storage/AI/models/<model>/`, through the media VM'
 
 | Model | Folder | Where it runs |
 |---|---|---|
-| `qwen4-35b-a3b` (default, aliases `capstone-qwen`, `qwen`) | `qwen4-35b-a3b/` (ggml-org Q4_K_M and Q8 vision projector) | 32K context across the three V100s. The PLE tables are loaded on demand from the NAS. |
+| `qwen4-35b-a3b` (default, aliases `capstone-qwen`, `qwen`) | `qwen4-35b-a3b/` (ggml-org Q4_K_M and Q8 vision projector) | 256K context and a 32K default output allowance across the three V100s. The PLE tables are loaded on demand from the NAS. |
 | `qwen3.8-27b-abliterated` (alias `qwen-abliterated`) | `qwen3.8-27b-abliterated/` (Huihui Q8_0, its own local vision projector and chat template) | Three V100s, 262K context with an 8-bit KV cache. |
 | `inkling-2-mini` (alias `inkling`) | `inkling-2-mini/` (IQ4_NL in use, plus the Q8_0 and the Q8_0 vision projector) | placed by llama.cpp's `-fit` (about 14.2/15.0/10.8 GB), 128K, vision; about 17 tok/s against the 27B's 24. See the comment in `config.yaml` for why it is the IQ4_NL |
 | `humanizer` | `humanizer/` (Q8_0 + `prompt_format.json`) | all three cards, 8K, completion only |

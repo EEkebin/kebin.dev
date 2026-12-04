@@ -70,7 +70,7 @@ $json = @{
         name = "kebin.dev (ai.kebin.dev)"
         options = @{ baseURL = $Api; apiKey = $Key }
         models = @{
-            'qwen4-35b-a3b' = @{ name = "Qwen4 35B A3B (vision, 32K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 32768; output = 8192 } }
+            'qwen4-35b-a3b' = @{ name = "Qwen4 35B A3B (vision, 256K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 262144; output = 32768 } }
             'qwen3.8-27b-abliterated' = @{ name = "Qwen3.8 27B abliterated (vision, 262K, uncensored)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 262144; output = 32768 } }
             'inkling-2-mini' = @{ name = "Inkling 2 Mini (vision, 128K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 131072; output = 32768 } }
         }
