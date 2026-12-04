@@ -50,3 +50,13 @@ vision:
   model: qwen3.8-27b-abliterated
   api_key: ""
   base_url: ""
+
+# Single-agent system prompt override (English voice). The built-in prompt is
+# in Chinese and even mandates Chinese plans, so the agent "spoke" Chinese
+# regardless of the UI language. This file (next to config.yaml on the host,
+# /app/config inside the container) is a full English translation incl. the
+# fact-recording and shell-guidance sections. NOTE the path is absolute:
+# the app resolves relative paths against its CWD (/app), not the config dir,
+# because /app/config.yaml is a symlink (configDir ends up ".").
+agent:
+  system_prompt_path: /app/config/system-prompt-en.txt

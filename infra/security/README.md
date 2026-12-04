@@ -31,6 +31,39 @@ hardcoded strings. The image is built with that patch applied and
 English: sign in, click the **globe icon** in the top bar (or System settings
 -> Appearance) and pick **English**.
 
+### The agent's voice (separate from the UI language)
+
+The UI toggle only translates static chrome — the agent's *plans, reasoning
+and answers* are written by the LLM, which followed the **built-in system
+prompt** (Chinese, and it even mandates "write the plan in 2–4 sentences of
+Chinese"). To make the agent speak English, we override the prompt with a
+file:
+
+- `system-prompt-en.txt` (this directory) — a full English translation of the
+  built-in prompt, **including** the fact-recording blackboard section and the
+  shell/exec guidance section (a file override *replaces* the built-in
+  prompt entirely; omitting those sections makes the agent stop recording
+  facts/vulnerabilities properly).
+- Wired via `agent.system_prompt_path: /app/config/system-prompt-en.txt` in
+  `config.yaml` (live copy at `/srv/cyberstrike/data/config/`).
+
+Gotchas learned the hard way:
+
+- The path must be **absolute in-container** (`/app/config/...`). The app
+  resolves relative paths against its CWD (`/app`), not the config dir,
+  because `/app/config.yaml` is a symlink into `/app/config` and
+  `configDir = filepath.Dir("config.yaml") = "."` — a relative path silently
+  404s and the app falls back to the built-in Chinese prompt (log line:
+  `读取单代理 system_prompt_path 失败，使用内置提示`).
+- The override is read at **runtime** (per agent run), so editing the file
+  takes effect immediately; only the config.yaml key itself needs a restart.
+- Verify with `podman logs cyberstrike-ai | grep system_prompt` — a clean run
+  shows no fallback warning.
+
+Residual cosmetic Chinese labels (e.g. 推理过程/规划 in the chat turn body)
+are hardcoded in `web/frontend/src/pages/chat/TurnBody.jsx` and a few other
+components; they're a follow-up patch + frontend rebuild, not an i18n-key gap.
+
 ## Layout
 
 ```
