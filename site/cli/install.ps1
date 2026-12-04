@@ -71,6 +71,10 @@ $json = @{
         options = @{ baseURL = $Api; apiKey = $Key }
         models = @{
             'qwen4-35b-a3b' = @{ name = "Qwen4 35B A3B (vision, 256K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 262144; output = 32768 } }
+            'qwen4-auto' = @{ name = "Qwen4 Auto (shared 256K, 8 slots)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 262144; output = 32768 } }
+            'qwen4-35b-a3b-2x128k' = @{ name = "Qwen4 35B A3B (2 x 128K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 131072; output = 32768 } }
+            'qwen4-35b-a3b-4x64k' = @{ name = "Qwen4 35B A3B (4 x 64K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 65536; output = 16384 } }
+            'qwen4-35b-a3b-8x32k' = @{ name = "Qwen4 35B A3B (8 x 32K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 32768; output = 8192 } }
             'qwen3.8-27b-abliterated' = @{ name = "Qwen3.8 27B abliterated (vision, 262K, uncensored)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 262144; output = 32768 } }
             'inkling-2-mini' = @{ name = "Inkling 2 Mini (vision, 128K)"; attachment = $true; modalities = @{ input = @("text","image"); output = @("text") }; limit = @{ context = 131072; output = 32768 } }
         }

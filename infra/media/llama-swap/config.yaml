@@ -31,6 +31,43 @@ models:
       -c 262144 -n 32768 -b 512 -ub 128 -fa auto --lazy-mode auto
     aliases: ["capstone-qwen", "qwen"]
     ttl: 900
+
+  # Share one 256K KV pool dynamically, or divide it into fixed per-request windows.
+  qwen4-auto:
+    cmd: >-
+      ${server}
+      --host 127.0.0.1 --port ${PORT} --jinja -np 8 -t 6 -tb 6
+      -m ${models}/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
+      --mmproj ${models}/qwen4-35b-a3b/mmproj-Qwen4-35B-A3B-Q8_0.gguf
+      -c 262144 -n 32768 --kv-unified -b 512 -ub 128 -fa auto --lazy-mode auto
+    ttl: 900
+
+  qwen4-35b-a3b-2x128k:
+    cmd: >-
+      ${server}
+      --host 127.0.0.1 --port ${PORT} --jinja -np 2 -t 6 -tb 6
+      -m ${models}/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
+      --mmproj ${models}/qwen4-35b-a3b/mmproj-Qwen4-35B-A3B-Q8_0.gguf
+      -c 262144 -n 32768 --no-kv-unified -b 512 -ub 128 -fa auto --lazy-mode auto
+    ttl: 900
+
+  qwen4-35b-a3b-4x64k:
+    cmd: >-
+      ${server}
+      --host 127.0.0.1 --port ${PORT} --jinja -np 4 -t 6 -tb 6
+      -m ${models}/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
+      --mmproj ${models}/qwen4-35b-a3b/mmproj-Qwen4-35B-A3B-Q8_0.gguf
+      -c 262144 -n 16384 --no-kv-unified -b 512 -ub 128 -fa auto --lazy-mode auto
+    ttl: 900
+
+  qwen4-35b-a3b-8x32k:
+    cmd: >-
+      ${server}
+      --host 127.0.0.1 --port ${PORT} --jinja -np 8 -t 6 -tb 6
+      -m ${models}/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
+      --mmproj ${models}/qwen4-35b-a3b/mmproj-Qwen4-35B-A3B-Q8_0.gguf
+      -c 262144 -n 8192 --no-kv-unified -b 512 -ub 128 -fa auto --lazy-mode auto
+    ttl: 900
   # text rewriter (Gemma 4 12B fine-tune), plain completion model: the prompt is built by the humanizer page
   # (infra/ai/humanizer), not a chat template. 8K window is what it was trained for. Spread over all three cards
   # like the 27B; asking for it unloads whatever else is loaded.
