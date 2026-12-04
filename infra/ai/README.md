@@ -35,13 +35,10 @@ Models live on the NAS: `/mnt/storage/AI/models/<model>/`, through the media VM'
 | `humanizer` | `humanizer/` (Q8_0 + `prompt_format.json`) | all three cards, 8K, completion only |
 | `dark-craving` | `dark-craving/` (Q8_0) | all three cards, 64K, for SillyTavern; unloads after 30 idle minutes |
 
-Qwen4 has several selectable profiles using the same GGUF. The default
-`qwen4-35b-a3b` is one 256K slot. `qwen4-auto` allows eight concurrent requests
-to share a single 256K KV cache. One request can use the full context when the
-pool is free. Concurrent requests share that capacity. The fixed profiles
-`qwen4-35b-a3b-2x128k`, `qwen4-35b-a3b-4x64k`, and `qwen4-35b-a3b-8x32k`
-partition the pool into equal slots. Select the same profile in each tab to
-work concurrently on the same model instance.
+Qwen4 has four manual profiles using the same GGUF. The default
+`qwen4-35b-a3b` provides one 256K slot. Select `qwen4-35b-a3b-2x128k`,
+`qwen4-35b-a3b-4x64k`, or `qwen4-35b-a3b-8x32k` for fixed parallel slots.
+Select the same profile in each tab to share one model instance.
 
 One model is loaded at a time: asking for a different one unloads the current one first (about 70 s for the 27B, less for the humanizer). The Qwen4 model is preloaded when llama-swap starts and unloads after 15 idle minutes, so ComfyUI gets CUDA0 back; the humanizer unloads after 5 idle minutes. Either comes back on the next request for it.
 

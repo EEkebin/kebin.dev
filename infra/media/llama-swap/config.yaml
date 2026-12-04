@@ -32,16 +32,7 @@ models:
     aliases: ["capstone-qwen", "qwen"]
     ttl: 900
 
-  # Share one 256K KV pool dynamically, or divide it into fixed per-request windows.
-  qwen4-auto:
-    cmd: >-
-      ${server}
-      --host 127.0.0.1 --port ${PORT} --jinja -np 8 -t 6 -tb 6
-      -m ${models}/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf
-      --mmproj ${models}/qwen4-35b-a3b/mmproj-Qwen4-35B-A3B-Q8_0.gguf
-      -c 262144 -n 32768 --kv-unified -b 512 -ub 128 -fa auto --lazy-mode auto
-    ttl: 900
-
+  # Divide the 256K KV budget into fixed per-request windows.
   qwen4-35b-a3b-2x128k:
     cmd: >-
       ${server}
